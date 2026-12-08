@@ -3,35 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مبادئ الإدارة — ملخص السكاشن المجمع (Parts 1, 2, 3)</title>
+<title>مبادئ الإدارة — ملخص السكاشن المجمع</title>
 <style>
   :root {
-    --bg: #f6f7f9;
-    --surface: #ffffff;
-    --surface-alt: #f0f2f5;
-    --border: #dfe3e8;
-    --text: #1e242b;
-    --text-muted: #5a6573;
-    --accent: #2c4c6e;
-    --accent-soft: #eaf0f6;
-    --p1: #2c4c6e;
-    --p2: #3b6354;
-    --p3: #6e4f2c;
-    --shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+    --bg: #f4f5f7;
+    --paper: #ffffff;
+    --subtle: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #1e3a5f;
+    --primary-light: #eff6ff;
+    --p1: #1e3a5f;
+    --p2: #1f4e43;
+    --p3: #5c3d24;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
   }
   [data-theme="dark"] {
-    --bg: #121518;
-    --surface: #1b2026;
-    --surface-alt: #242a32;
-    --border: #2f3742;
-    --text: #e6ebf0;
-    --text-muted: #9aa5b4;
-    --accent: #7aa6d6;
-    --accent-soft: #223040;
-    --p1: #7aa6d6;
-    --p2: #76b89f;
-    --p3: #d6a67a;
-    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --bg: #0f172a;
+    --paper: #1e293b;
+    --subtle: #263346;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #7dd3fc;
+    --primary-light: #1e3a5f;
+    --p1: #7dd3fc;
+    --p2: #6ee7b7;
+    --p3: #fcd34d;
+    --green: #4ade80;
+    --green-bg: #143326;
+    --red: #f87171;
+    --red-bg: #3b1818;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   * { box-sizing: border-box; }
@@ -41,22 +49,22 @@
     font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.75;
+    line-height: 1.8;
     font-size: 16px;
   }
 
-  /* Sticky Top Navigation & Bookmarks Bar */
-  .topbar {
+  /* Sticky Clean Top Navigation */
+  .navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: var(--surface);
+    background: var(--paper);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow);
-    padding: 10px 20px;
+    padding: 10px 18px;
   }
-  .topbar-inner {
-    max-width: 1120px;
+  .navbar-inner {
+    max-width: 1040px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -64,580 +72,667 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .brand {
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--accent);
+  .nav-left {
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-  .bookmarks {
-    display: flex;
     flex-wrap: wrap;
-    gap: 6px;
   }
-  .bm-btn {
+  .toc-toggle-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s;
+  }
+  [data-theme="dark"] .toc-toggle-btn {
+    color: #0f172a;
+  }
+  .toc-toggle-btn:hover { opacity: 0.9; }
+
+  .part-bookmarks {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .bm-link {
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    padding: 5px 12px;
+    padding: 5px 11px;
     border-radius: 6px;
-    background: var(--surface-alt);
+    background: var(--subtle);
     color: var(--text);
     border: 1px solid var(--border);
-    transition: all 0.15s ease;
-    cursor: pointer;
+    transition: all 0.15s;
   }
-  .bm-btn:hover, .bm-btn.active {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-  }
-  [data-theme="dark"] .bm-btn:hover, [data-theme="dark"] .bm-btn.active {
-    color: #121518;
+  .bm-link:hover, .bm-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
   }
 
-  .controls {
+  .nav-right {
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .page-counter-live {
+  .live-counter {
     font-size: 0.85rem;
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 4px 10px;
-    border-radius: 6px;
     font-weight: 700;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    padding: 5px 11px;
+    border-radius: 6px;
     white-space: nowrap;
   }
-  .jump-box {
+  .goto-form {
     display: flex;
     align-items: center;
     gap: 4px;
   }
-  .jump-box input {
-    width: 68px;
-    padding: 5px 8px;
+  .goto-form input {
+    width: 64px;
+    padding: 5px 7px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--surface-alt);
+    background: var(--subtle);
     color: var(--text);
     font-size: 0.85rem;
     text-align: center;
   }
-  .jump-box button, .theme-btn {
+  .goto-form button, .icon-btn {
     padding: 5px 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--surface-alt);
+    background: var(--subtle);
     color: var(--text);
     font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
-    font-weight: 600;
   }
-  .jump-box button:hover, .theme-btn:hover {
-    border-color: var(--accent);
+  .goto-form button:hover, .icon-btn:hover {
+    border-color: var(--primary);
   }
 
-  /* Main Container */
-  .container {
-    max-width: 960px;
-    margin: 24px auto 60px;
+  /* Collapsible TOC Drawer/Panel */
+  .toc-drawer {
+    max-width: 920px;
+    margin: 18px auto 0;
     padding: 0 16px;
+    display: none;
   }
-
-  /* Hero Header */
-  .doc-hero {
-    background: var(--surface);
+  .toc-drawer.open {
+    display: block;
+  }
+  .toc-panel {
+    background: var(--paper);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 28px 32px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow);
+    padding: 22px 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   }
-  .doc-hero h1 {
-    margin: 0 0 8px;
-    font-size: 1.65rem;
-    color: var(--accent);
-  }
-  .doc-hero p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
-  .stats-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
-  }
-  .stat-chip {
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    padding: 5px 12px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    color: var(--text);
-  }
-
-  /* Interactive Table of Contents */
-  .toc-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 28px;
-    margin-bottom: 32px;
-    box-shadow: var(--shadow);
-  }
-  .toc-header {
+  .toc-panel-top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--border);
+    gap: 10px;
     padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
   }
-  .toc-header h2 {
+  .toc-panel-top h3 {
     margin: 0;
-    font-size: 1.25rem;
-    color: var(--text);
+    font-size: 1.15rem;
+    color: var(--primary);
   }
-  .search-input {
-    flex: 1;
-    min-width: 240px;
-    max-width: 380px;
-    padding: 8px 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface-alt);
-    color: var(--text);
-    font-size: 0.92rem;
-  }
-  .search-input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .search-status {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-  .toc-group {
-    margin-bottom: 20px;
-  }
-  .toc-group:last-child { margin-bottom: 0; }
-  .toc-group-header {
+  .toc-actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    background: var(--surface-alt);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--accent);
-    margin-bottom: 8px;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 260px;
   }
-  .jump-part-btn {
-    font-size: 0.8rem;
-    text-decoration: none;
-    color: var(--text-muted);
+  .search-field {
+    flex: 1;
+    max-width: 340px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--subtle);
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  .hide-toc-btn {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 0.85rem;
     font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
   }
-  .jump-part-btn:hover { color: var(--accent); }
-  .toc-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 4px;
+  .hide-toc-btn:hover {
+    color: var(--text);
+    border-color: var(--primary);
   }
-  .toc-item {
+  .search-hint {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .toc-part-block {
+    margin-bottom: 16px;
+  }
+  .toc-part-block:last-child { margin-bottom: 0; }
+  .toc-part-head {
     display: flex;
-    align-items: baseline;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--subtle);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .toc-part-head a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .toc-part-head a:hover { color: var(--primary); }
+  .toc-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     text-decoration: none;
     color: var(--text);
-    padding: 6px 12px;
+    padding: 6px 10px;
     border-radius: 6px;
-    font-size: 0.92rem;
-    transition: background 0.12s;
+    font-size: 0.9rem;
   }
-  .toc-item:hover {
-    background: var(--accent-soft);
+  .toc-row:hover { background: var(--primary-light); }
+  .toc-tag {
+    font-size: 0.75rem;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
   }
-  .toc-dots {
+  .toc-line {
     flex: 1;
     border-bottom: 1px dotted var(--border);
-    margin: 0 10px;
   }
   .toc-pg {
     font-weight: 700;
-    color: var(--accent);
+    color: var(--primary);
     font-size: 0.85rem;
     white-space: nowrap;
   }
 
-  /* Slide Cards */
-  .slide-card {
-    background: var(--surface);
+  /* Main Book Pages */
+  .main-wrap {
+    max-width: 920px;
+    margin: 22px auto 60px;
+    padding: 0 16px;
+  }
+
+  .book-page {
+    background: var(--paper);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 24px 28px;
-    margin-bottom: 22px;
+    padding: 26px 30px;
+    margin-bottom: 24px;
     box-shadow: var(--shadow);
-    scroll-margin-top: 76px;
+    scroll-margin-top: 72px;
   }
-  .card-header {
+  .page-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
     border-bottom: 1px solid var(--border);
   }
-  .card-meta {
+  .page-crumbs {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
   }
-  .part-badge {
+  .part-pill {
     font-size: 0.8rem;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 6px;
-    background: var(--surface-alt);
-    color: var(--accent);
+    background: var(--subtle);
+    color: var(--p1);
     border: 1px solid var(--border);
   }
-  .part-badge.part2 { color: var(--p2); }
-  .part-badge.part3 { color: var(--p3); }
-  .local-num {
-    font-size: 0.8rem;
-    color: var(--text-muted);
+  .part-pill.part2 { color: var(--p2); }
+  .part-pill.part3 { color: var(--p3); }
+  .type-pill {
+    font-size: 0.78rem;
+    color: var(--muted);
   }
-  .page-pill {
+  .page-num-box {
     font-size: 0.85rem;
-    color: var(--text-muted);
-    background: var(--surface-alt);
+    color: var(--muted);
+    background: var(--subtle);
     padding: 3px 10px;
     border-radius: 6px;
+    white-space: nowrap;
   }
-  .card-title {
-    margin: 0 0 14px;
-    font-size: 1.18rem;
-    color: var(--accent);
+  .lesson-heading {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+    color: var(--primary);
     line-height: 1.45;
   }
-  .card-body p {
-    margin: 0 0 10px;
+
+  /* Content Elements */
+  .cover-banner {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--p1);
+    border-radius: 10px;
+    padding: 22px 24px;
   }
-  .sub-heading {
-    margin: 14px 0 8px;
-    font-size: 1.02rem;
+  .part2-banner { border-right-color: var(--p2); }
+  .part3-banner { border-right-color: var(--p3); }
+  .chapter-kicker {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .cover-banner h2 {
+    margin: 6px 0 10px;
+    font-size: 1.45rem;
     color: var(--text);
-    background: var(--surface-alt);
-    padding: 6px 12px;
-    border-right: 3px solid var(--accent);
-    border-radius: 4px;
   }
-  .list-line {
-    padding-right: 12px;
+  .cover-topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
   }
-  .table-wrap {
-    overflow-x: auto;
-    margin: 12px 0;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.92rem;
-  }
-  th, td {
+  .cover-topics div {
+    background: var(--paper);
     border: 1px solid var(--border);
     padding: 8px 12px;
-    text-align: right;
+    border-radius: 7px;
+    font-size: 0.9rem;
   }
-  th {
-    background: var(--surface-alt);
+
+  .lead-text {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .concept-card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .concept-card h4 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+  .concept-card p { margin: 0 0 8px; }
+  .concept-card ul, .concept-card ol { margin: 6px 0 0; padding-right: 20px; }
+  .concept-card li { margin-bottom: 6px; }
+
+  blockquote {
+    margin: 8px 0 12px;
+    padding: 10px 16px;
+    background: var(--paper);
+    border-right: 3px solid var(--primary);
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .explain-note {
+    font-size: 0.93rem;
+    color: var(--muted);
+    margin: 0 !important;
+  }
+  .two-col-mini {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .mini-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+  }
+
+  .numbered-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .num-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 8px;
+  }
+  .badge-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  [data-theme="dark"] .badge-num { color: #0f172a; }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  .clean-table th, .clean-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: right;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: var(--subtle);
+    color: var(--primary);
     font-weight: 700;
   }
-  .card-footer {
-    margin-top: 16px;
+
+  .pillar-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .pillar {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 16px;
+  }
+  .pillar-icon { font-size: 1.4rem; margin-bottom: 6px; }
+  .pillar h4 { margin: 0 0 8px; color: var(--primary); font-size: 1.02rem; }
+  .pillar p { margin: 0; font-size: 0.93rem; }
+  .pillar ul { margin: 6px 0 0; padding-right: 18px; font-size: 0.92rem; }
+  .pillar li { margin-bottom: 5px; }
+
+  .summary-callout {
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  .two-col-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  /* Q&A Styling */
+  .qa-list { display: grid; gap: 10px; }
+  .qa-item {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .q-text { font-weight: 700; margin-bottom: 6px; }
+  .a-text { font-size: 0.93rem; color: var(--text); }
+  .ans-right {
+    display: inline-block;
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 5px;
+  }
+  .ans-wrong {
+    display: inline-block;
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 5px;
+  }
+
+  .mcq-grid { display: grid; gap: 10px; }
+  .mcq-card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .mcq-q { margin: 0 0 6px; font-weight: 700; }
+  .mcq-opts { margin: 0; font-size: 0.92rem; color: var(--muted); }
+  .correct-opt {
+    color: var(--green);
+    background: var(--green-bg);
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .case-box {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 16px 20px;
+  }
+  .case-box h4 { margin: 0 0 8px; color: var(--primary); }
+  .case-solution {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-right: 3px solid var(--green);
+    border-radius: 7px;
+  }
+  .case-solution ol { margin: 6px 0 0; padding-right: 20px; }
+
+  .page-bottom {
+    margin-top: 18px;
     padding-top: 10px;
     border-top: 1px dashed var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.82rem;
-    color: var(--text-muted);
+    font-size: 0.83rem;
+    color: var(--muted);
   }
-  .back-toc {
-    text-decoration: none;
-    color: var(--accent);
+  .mini-toc-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
     font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.85rem;
   }
-  .back-toc:hover { text-decoration: underline; }
-
-  mark {
-    background: #fef08a;
-    color: #1e242b;
-    padding: 0 2px;
-    border-radius: 2px;
-  }
+  .mini-toc-btn:hover { text-decoration: underline; }
 
   @media print {
-    .topbar, .search-input, .jump-box, .theme-btn, .back-toc { display: none !important; }
-    .slide-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    .navbar, .toc-drawer, .mini-toc-btn { display: none !important; }
+    .book-page { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
     body { background: #fff; color: #000; }
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">📘 مبادئ الإدارة — المرجع المجمع</div>
-    
-    <!-- Bookmarks for Parts -->
-    <nav class="bookmarks" aria-label="أقسام المنهج">
-      <a href="#top-toc" class="bm-btn">الفهرس</a>
-      <a href="#page-1" class="bm-btn" data-bm="part1">Part 1 (1–16)</a>
-      <a href="#page-17" class="bm-btn" data-bm="part2">Part 2 (17–29)</a>
-      <a href="#page-30" class="bm-btn" data-bm="part3">Part 3 (30–48)</a>
-    </nav>
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <button type="button" class="toc-toggle-btn" id="tocToggleBtn" onclick="toggleToc()">
+        📑 <span id="tocBtnLabel">إظهار الفهرس والبحث</span>
+      </button>
+      <div class="part-bookmarks">
+        <a href="#page-1" class="bm-link" data-bm="part1">Part 1 (1–9)</a>
+        <a href="#page-10" class="bm-link" data-bm="part2">Part 2 (10–15)</a>
+        <a href="#page-16" class="bm-link" data-bm="part3">Part 3 (16–22)</a>
+      </div>
+    </div>
 
-    <div class="controls">
-      <span class="page-counter-live" id="liveCounter">صفحة 1 / 48</span>
-      <form class="jump-box" onsubmit="jumpToPage(event)">
-        <input type="number" id="pageInput" min="1" max="48" placeholder="رقم ص" aria-label="الانتقال إلى صفحة">
+    <div class="nav-right">
+      <span class="live-counter" id="liveCounter">صفحة 1 / 22</span>
+      <form class="goto-form" onsubmit="goToPage(event)">
+        <input type="number" id="pgInput" min="1" max="22" placeholder="ص..." aria-label="رقم الصفحة">
         <button type="submit">اذهب</button>
       </form>
-      <button type="button" class="theme-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">🌓</button>
+      <button type="button" class="icon-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">🌓</button>
     </div>
   </div>
-</header>
+</nav>
 
-<main class="container">
-  <section class="doc-hero">
-    <h1>سكاشن مبادئ الإدارة — النسخة المجمعة والمنظمة</h1>
-    <p>تجميع شامل ومنسق لملفات الفصل الأول (Part 1 &amp; Part 2) والفصل الثالث (Part 3) مع فهرس تفاعلي، علامات مرجعية للأجزاء، وعدّاد صفحات مباشر.</p>
-    <div class="stats-row">
-      <span class="stat-chip"><strong>إجمالي الصفحات:</strong> 48 صفحة</span>
-      <span class="stat-chip"><strong>Part 1:</strong> طبيعة الإدارة (ص 1 – 16)</span>
-      <span class="stat-chip"><strong>Part 2:</strong> المدير ووظائفه (ص 17 – 29)</span>
-      <span class="stat-chip"><strong>Part 3:</strong> منظمات الأعمال (ص 30 – 48)</span>
-    </div>
-  </section>
-
-  <!-- Interactive Table of Contents -->
-  <section class="toc-box" id="top-toc">
-    <div class="toc-header">
-      <h2>📑 الفهرس التفاعلي والدليل السريع</h2>
-      <input type="search" id="searchBox" class="search-input" placeholder="ابحث باسم الدرس، مصطلح، أو رقم صفحة..." oninput="filterContent()">
-    </div>
-    <div class="search-status" id="searchStatus">عرض جميع الدروس والصفحات (48 صفحة) — اضغط على أي عنوان للانتقال المباشر.</div>
-    
-    <div class="toc-group" id="bookmark-part1">
-      <div class="toc-group-header">
-        <span>الفصل الأول — Part 1: طبيعة الإدارة وخصائصها (صفحات 1 – 16)</span>
-        <a href="#page-1" class="jump-part-btn">انتقال لبداية القسم ←</a>
+<!-- Collapsible TOC Drawer (Hidden by default so content is clean, opens/closes anytime) -->
+<div class="toc-drawer" id="tocDrawer">
+  <div class="toc-panel">
+    <div class="toc-panel-top">
+      <h3>📑 الفهرس والبحث السريع</h3>
+      <div class="toc-actions">
+        <input type="search" id="searchInput" class="search-field" placeholder="ابحث باسم الدرس، مصطلح، أو رقم صفحة..." oninput="runSearch()">
+        <button type="button" class="hide-toc-btn" onclick="toggleToc(false)">✕ إخفاء الفهرس</button>
       </div>
-      <div class="toc-list">
-        
-            <a href="#page-1" class="toc-item" data-page="1" data-part="part1">
-              <span class="toc-title">غلاف: الفصل الأول — طبيعة الإدارة وخصائصها (Part 1)</span>
-              <span class="toc-dots"></span>
+    </div>
+    <div class="search-hint" id="searchHint">اختر أي درس للانتقال المباشر أو اكتب في خانة البحث لتصفية الصفحات (22 صفحة).</div>
+    
+    <div class="toc-part-block">
+      <div class="toc-part-head">
+        <span>الفصل الأول — Part 1: طبيعة الإدارة وخصائصها (صفحات 1 – 9)</span>
+        <a href="#page-1" onclick="closeTocOnMobile()">بداية الجزء ←</a>
+      </div>
+      <div class="toc-rows">
+            <a href="#page-1" class="toc-row" data-page="1" onclick="closeTocOnMobile()">
+              <span class="toc-tag">غلاف الفصل</span>
+              <span class="toc-name">طبيعة الإدارة وخصائصها (مقدمة)</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 1</span>
             </a>
             
-            <a href="#page-2" class="toc-item" data-page="2" data-part="part1">
-              <span class="toc-title">أولاً: مفهوم الإدارة (تعريف Stoner)</span>
-              <span class="toc-dots"></span>
+            <a href="#page-2" class="toc-row" data-page="2" onclick="closeTocOnMobile()">
+              <span class="toc-tag">شرح الدرس</span>
+              <span class="toc-name">أولاً: مفهوم الإدارة (تعريف Stoner والتعريف الشامل)</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 2</span>
             </a>
             
-            <a href="#page-3" class="toc-item" data-page="3" data-part="part1">
-              <span class="toc-title">التعريف المبسط والشامل للإدارة</span>
-              <span class="toc-dots"></span>
+            <a href="#page-3" class="toc-row" data-page="3" onclick="closeTocOnMobile()">
+              <span class="toc-tag">شرح الدرس</span>
+              <span class="toc-name">مقومات وعناصر مفهوم الإدارة</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 3</span>
             </a>
             
-            <a href="#page-4" class="toc-item" data-page="4" data-part="part1">
-              <span class="toc-title">عناصر ومقومات مفهوم الإدارة</span>
-              <span class="toc-dots"></span>
+            <a href="#page-4" class="toc-row" data-page="4" onclick="closeTocOnMobile()">
+              <span class="toc-tag">شرح الدرس</span>
+              <span class="toc-name">ثانياً: خصائص الإدارة الثمانية</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 4</span>
             </a>
             
-            <a href="#page-5" class="toc-item" data-page="5" data-part="part1">
-              <span class="toc-title">ثانياً: خصائص الإدارة (8 خصائص أساسية)</span>
-              <span class="toc-dots"></span>
+            <a href="#page-5" class="toc-row" data-page="5" onclick="closeTocOnMobile()">
+              <span class="toc-tag">شرح الدرس</span>
+              <span class="toc-name">ثالثاً: أهمية الإدارة للمنظمات</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 5</span>
             </a>
             
-            <a href="#page-6" class="toc-item" data-page="6" data-part="part1">
-              <span class="toc-title">ثالثاً: أهمية الإدارة للمنظمات</span>
-              <span class="toc-dots"></span>
+            <a href="#page-6" class="toc-row" data-page="6" onclick="closeTocOnMobile()">
+              <span class="toc-tag">شرح الدرس</span>
+              <span class="toc-name">رابعاً: الإدارة بين العلم والفن</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 6</span>
             </a>
             
-            <a href="#page-7" class="toc-item" data-page="7" data-part="part1">
-              <span class="toc-title">رابعاً: الإدارة بين العلم والفن — الجانب العلمي</span>
-              <span class="toc-dots"></span>
+            <a href="#page-7" class="toc-row" data-page="7" onclick="closeTocOnMobile()">
+              <span class="toc-tag">بنك الأسئلة</span>
+              <span class="toc-name">تدريبات Part 1 — السؤال الأول: صح أم خطأ مع التصويب</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 7</span>
             </a>
             
-            <a href="#page-8" class="toc-item" data-page="8" data-part="part1">
-              <span class="toc-title">دلائل ومؤشرات الجانب العلمي للإدارة</span>
-              <span class="toc-dots"></span>
+            <a href="#page-8" class="toc-row" data-page="8" onclick="closeTocOnMobile()">
+              <span class="toc-tag">بنك الأسئلة</span>
+              <span class="toc-name">تدريبات Part 1 — السؤال الثاني: اختر الإجابة الصحيحة (1 - 9)</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 8</span>
             </a>
             
-            <a href="#page-9" class="toc-item" data-page="9" data-part="part1">
-              <span class="toc-title">الجانب الفني للإدارة (المهارات والقدرات)</span>
-              <span class="toc-dots"></span>
+            <a href="#page-9" class="toc-row" data-page="9" onclick="closeTocOnMobile()">
+              <span class="toc-tag">حالة عملية</span>
+              <span class="toc-name">تدريبات Part 1 — السؤال الثالث (مقالي) والرابع (حالة عملية)</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 9</span>
             </a>
-            
-            <a href="#page-10" class="toc-item" data-page="10" data-part="part1">
-              <span class="toc-title">التكامل بين العلم والفن في الإدارة</span>
-              <span class="toc-dots"></span>
+            </div>
+    </div>
+    
+    <div class="toc-part-block">
+      <div class="toc-part-head">
+        <span>الفصل الأول — Part 2: المدير ووظائفه وأدواره ومهاراته (صفحات 10 – 15)</span>
+        <a href="#page-10" onclick="closeTocOnMobile()">بداية الجزء ←</a>
+      </div>
+      <div class="toc-rows">
+            <a href="#page-10" class="toc-row" data-page="10" onclick="closeTocOnMobile()">
+              <span class="toc-tag">غلاف الفصل</span>
+              <span class="toc-name">المدير وتصنيفاته ووظائفه وأدواره ومهاراته (مقدمة)</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 10</span>
             </a>
             
-            <a href="#page-11" class="toc-item" data-page="11" data-part="part1">
-              <span class="toc-title">أسئلة وتدريبات Part 1 — السؤال الأول: صح أم خطأ (1 - 4)</span>
-              <span class="toc-dots"></span>
+            <a href="#page-11" class="toc-row" data-page="11" onclick="closeTocOnMobile()">
+              <span class="toc-tag">شرح الدرس</span>
+              <span class="toc-name">أولاً: من هو المدير؟ وتصنيف المديرين</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 11</span>
             </a>
             
-            <a href="#page-12" class="toc-item" data-page="12" data-part="part1">
-              <span class="toc-title">تابع صح أم خطأ (5 - 7) + السؤال الثاني: اختر الإجابة الصحيحة (1)</span>
-              <span class="toc-dots"></span>
+            <a href="#page-12" class="toc-row" data-page="12" onclick="closeTocOnMobile()">
+              <span class="toc-tag">شرح الدرس</span>
+              <span class="toc-name">ثانياً: الوظائف الأساسية للمدير</span>
+              <span class="toc-line"></span>
               <span class="toc-pg">ص 12</span>
             </a>
             
-            <a href="#page-13" class="toc-item" data-page="13" data-part="part1">
-              <span class="toc-title">تابع اختر الإجابة الصحيحة (2 - 4)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 13</span>
-            </a>
-            
-            <a href="#page-14" class="toc-item" data-page="14" data-part="part1">
-              <span class="toc-title">تابع اختر الإجابة الصحيحة (5 - 7)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 14</span>
-            </a>
-            
-            <a href="#page-15" class="toc-item" data-page="15" data-part="part1">
-              <span class="toc-title">تابع اختر الإجابة الصحيحة (8 - 9) + السؤال الثالث: أسئلة مقالية</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 15</span>
-            </a>
-            
-            <a href="#page-16" class="toc-item" data-page="16" data-part="part1">
-              <span class="toc-title">السؤال الرابع: حالة عملية (اختيار مدير مستشفى)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 16</span>
-            </a>
-            
-      </div>
-    </div>
-    
-    <div class="toc-group" id="bookmark-part2">
-      <div class="toc-group-header">
-        <span>الفصل الأول — Part 2: المدير ووظائفه وأدواره ومهاراته (صفحات 17 – 29)</span>
-        <a href="#page-17" class="jump-part-btn">انتقال لبداية القسم ←</a>
-      </div>
-      <div class="toc-list">
-        
-            <a href="#page-17" class="toc-item" data-page="17" data-part="part2">
-              <span class="toc-title">غلاف: الفصل الأول — المدير ووظائفه وأدواره (Part 2)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 17</span>
-            </a>
-            
-            <a href="#page-18" class="toc-item" data-page="18" data-part="part2">
-              <span class="toc-title">مفهوم المدير (تعريف Stoner)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 18</span>
-            </a>
-            
-            <a href="#page-19" class="toc-item" data-page="19" data-part="part2">
-              <span class="toc-title">1- تصنيف المديرين حسب المستوى الإداري</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 19</span>
-            </a>
-            
-            <a href="#page-20" class="toc-item" data-page="20" data-part="part2">
-              <span class="toc-title">2- تصنيف المديرين حسب نوع الوظيفة</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 20</span>
-            </a>
-            
-            <a href="#page-21" class="toc-item" data-page="21" data-part="part2">
-              <span class="toc-title">3- تصنيف المديرين حسب طبيعة السلطة</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 21</span>
-            </a>
-            
-            <a href="#page-22" class="toc-item" data-page="22" data-part="part2">
-              <span class="toc-title">وظائف المدير: التخطيط والتنظيم</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 22</span>
-            </a>
-            
-            <a href="#page-23" class="toc-item" data-page="23" data-part="part2">
-              <span class="toc-title">تابع وظائف المدير: التوجيه والرقابة</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 23</span>
-            </a>
-            
-            <a href="#page-24" class="toc-item" data-page="24" data-part="part2">
-              <span class="toc-title">أدوار المديرين: أولاً — الأدوار التفاعلية (العلاقات بين الأشخاص)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 24</span>
-            </a>
-            
-            <a href="#page-25" class="toc-item" data-page="25" data-part="part2">
-              <span class="toc-title">ثانياً — الأدوار المعلوماتية للمدير</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 25</span>
-            </a>
-            
-            <a href="#page-26" class="toc-item" data-page="26" data-part="part2">
-              <span class="toc-title">ثالثاً — الأدوار المتعلقة باتخاذ القرار</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 26</span>
-            </a>
-            
-            <a href="#page-27" class="toc-item" data-page="27" data-part="part2">
-              <span class="toc-title">المهارات الإدارية (الفنية، الإنسانية، الفكرية)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 27</span>
-            </a>
-            
-            <a href="#page-28" class="toc-item" data-page="28" data-part="part2">
-              <span class="toc-title">أسئلة وتدريبات Part 2 — صح أم خطأ مع التصويب (1 - 11)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 28</span>
-            </a>
-            
-            <a href="#page-29" class="toc-item" data-page="29" data-part="part2">
-              <span class="toc-title">تابع أسئلة وتدريبات Part 2 — صح أم خطأ (12 - 13)</span>
-              <span class="toc-dots"></span>
-              <span class="toc-pg">ص 29</span>
-            </a>
-            
-      </div>
-    </div>
-    
-    <div class="toc-group" id="bookmark-part3">
-      <div class="toc-group-header">
-        <span>الفصل الثالث — Part 3: منظمات الأعمال وأبعادها (صفحات 30 – 48)</span>
-        <a href="#page-30" class="jump-part-btn">انتقال لبداية القسم ←</a>
+            <a لبداية القسم ←</a>
       </div>
       <div class="toc-list">
         
