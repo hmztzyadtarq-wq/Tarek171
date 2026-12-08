@@ -3,68 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مبادئ الإدارة — ملخص السكاشن المجمع</title>
+<title>مبادئ الإدارة — ملخص منظم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f5f7;
-    --paper: #ffffff;
-    --subtle: #f8fafc;
-    --border: #e2e8f0;
-    --text: #1e293b;
-    --muted: #64748b;
-    --primary: #1e3a5f;
-    --primary-light: #eff6ff;
-    --p1: #1e3a5f;
-    --p2: #1f4e43;
-    --p3: #5c3d24;
-    --green: #15803d;
-    --green-bg: #f0fdf4;
-    --red: #b91c1c;
-    --red-bg: #fef2f2;
-    --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --p1: #1d4ed8;
+    --p2: #0f766e;
+    --p3: #b45309;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
   }
   [data-theme="dark"] {
-    --bg: #0f172a;
-    --paper: #1e293b;
-    --subtle: #263346;
-    --border: #334155;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --primary: #7dd3fc;
-    --primary-light: #1e3a5f;
-    --p1: #7dd3fc;
-    --p2: #6ee7b7;
-    --p3: #fcd34d;
-    --green: #4ade80;
-    --green-bg: #143326;
-    --red: #f87171;
-    --red-bg: #3b1818;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1b2742;
+    --ink: #f8fafc;
+    --ink-2: #94a3b8;
+    --line: #263554;
+    --accent: #60a5fa;
+    --accent-soft: #1e3a5f;
+    --p1: #60a5fa;
+    --p2: #2dd4bf;
+    --p3: #fbbf24;
+    --ok: #4ade80;
+    --ok-bg: #143326;
+    --bad: #f87171;
+    --bad-bg: #3b1818;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.8;
+    color: var(--ink);
+    line-height: 1.85;
     font-size: 16px;
   }
 
-  /* Sticky Clean Top Navigation */
-  .navbar {
+  /* Top Bar */
+  .topbar {
     position: sticky;
     top: 0;
-    z-index: 1000;
-    background: var(--paper);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    padding: 10px 18px;
+    z-index: 900;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
   }
-  .navbar-inner {
-    max-width: 1040px;
+  .topbar-inner {
+    max-width: 980px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -72,672 +76,1805 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .nav-left {
+  .bar-group {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
-  .toc-toggle-btn {
-    background: var(--primary);
-    color: #ffffff;
+  .btn-toc {
+    background: var(--accent);
+    color: #fff;
     border: none;
+    border-radius: 9px;
     padding: 7px 14px;
-    border-radius: 7px;
+    font-family: inherit;
     font-size: 0.9rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: opacity 0.15s;
   }
-  [data-theme="dark"] .toc-toggle-btn {
-    color: #0f172a;
-  }
-  .toc-toggle-btn:hover { opacity: 0.9; }
+  [data-theme="dark"] .btn-toc { color: #0b1120; }
+  .btn-toc:hover { opacity: 0.92; }
 
-  .part-bookmarks {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .bm-link {
+  .pill-nav {
     text-decoration: none;
     font-size: 0.84rem;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
     padding: 5px 11px;
-    border-radius: 6px;
-    background: var(--subtle);
-    color: var(--text);
-    border: 1px solid var(--border);
+    border-radius: 8px;
     transition: all 0.15s;
   }
-  .bm-link:hover, .bm-link.active {
-    background: var(--primary-light);
-    color: var(--primary);
-    border-color: var(--primary);
+  .pill-nav:hover, .pill-nav.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
   }
 
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .live-counter {
-    font-size: 0.85rem;
-    font-weight: 700;
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    color: var(--primary);
-    padding: 5px 11px;
-    border-radius: 6px;
+  .pg-badge {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 8px;
     white-space: nowrap;
   }
-  .goto-form {
+  .jump-box {
     display: flex;
     align-items: center;
     gap: 4px;
   }
-  .goto-form input {
-    width: 64px;
-    padding: 5px 7px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--subtle);
-    color: var(--text);
-    font-size: 0.85rem;
+  .jump-box input {
+    width: 60px;
+    padding: 5px 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
     text-align: center;
+    font-size: 0.86rem;
   }
-  .goto-form button, .icon-btn {
+  .btn-ghost {
     padding: 5px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--subtle);
-    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
-  .goto-form button:hover, .icon-btn:hover {
-    border-color: var(--primary);
-  }
+  .btn-ghost:hover { border-color: var(--accent); }
 
-  /* Collapsible TOC Drawer/Panel */
-  .toc-drawer {
+  /* Hidden by default TOC Drawer */
+  .toc-wrap {
     max-width: 920px;
     margin: 18px auto 0;
     padding: 0 16px;
     display: none;
   }
-  .toc-drawer.open {
-    display: block;
+  .toc-wrap.show { display: block; }
+  .toc-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
   }
-  .toc-panel {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 24px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  }
-  .toc-panel-top {
+  .toc-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding-bottom: 14px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
   }
-  .toc-panel-top h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    color: var(--primary);
-  }
-  .toc-actions {
+  .toc-header h3 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+  .toc-controls {
     display: flex;
     align-items: center;
     gap: 8px;
     flex: 1;
     justify-content: flex-end;
-    min-width: 260px;
+    min-width: 240px;
   }
-  .search-field {
+  .toc-search {
     flex: 1;
-    max-width: 340px;
+    max-width: 320px;
     padding: 7px 12px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: var(--subtle);
-    color: var(--text);
-    font-size: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.88rem;
   }
-  .hide-toc-btn {
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    color: var(--muted);
+  .btn-hide {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    border-radius: 8px;
     padding: 7px 12px;
-    border-radius: 7px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
   }
-  .hide-toc-btn:hover {
-    color: var(--text);
-    border-color: var(--primary);
-  }
-  .search-hint {
-    font-size: 0.84rem;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-  .toc-part-block {
-    margin-bottom: 16px;
-  }
-  .toc-part-block:last-child { margin-bottom: 0; }
-  .toc-part-head {
+  .btn-hide:hover { color: var(--ink); border-color: var(--accent); }
+  .toc-status { font-size: 0.84rem; color: var(--ink-2); margin-bottom: 14px; }
+  .toc-group { margin-bottom: 16px; }
+  .toc-group:last-child { margin-bottom: 0; }
+  .toc-group-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--subtle);
+    background: var(--surface-2);
     padding: 7px 12px;
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: 700;
-    font-size: 0.92rem;
-    color: var(--primary);
+    font-size: 0.9rem;
+    color: var(--accent);
     margin-bottom: 6px;
   }
-  .toc-part-head a {
-    font-size: 0.8rem;
-    color: var(--muted);
-    text-decoration: none;
-  }
-  .toc-part-head a:hover { color: var(--primary); }
-  .toc-row {
+  .toc-group-bar a { text-decoration: none; font-size: 0.8rem; color: var(--ink-2); }
+  .toc-link {
     display: flex;
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    color: var(--text);
+    color: var(--ink);
     padding: 6px 10px;
-    border-radius: 6px;
+    border-radius: 7px;
     font-size: 0.9rem;
   }
-  .toc-row:hover { background: var(--primary-light); }
-  .toc-tag {
-    font-size: 0.75rem;
+  .toc-link:hover { background: var(--accent-soft); }
+  .toc-badge {
+    font-size: 0.74rem;
     padding: 1px 7px;
-    border-radius: 4px;
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    color: var(--muted);
+    border-radius: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
     white-space: nowrap;
   }
-  .toc-line {
-    flex: 1;
-    border-bottom: 1px dotted var(--border);
-  }
-  .toc-pg {
-    font-weight: 700;
-    color: var(--primary);
-    font-size: 0.85rem;
-    white-space: nowrap;
-  }
+  .toc-dots { flex: 1; border-bottom: 1px dotted var(--line); }
+  .toc-page { font-weight: 800; color: var(--accent); font-size: 0.85rem; }
 
-  /* Main Book Pages */
-  .main-wrap {
+  /* Pages Container */
+  .container {
     max-width: 920px;
-    margin: 22px auto 60px;
+    margin: 22px auto 64px;
     padding: 0 16px;
   }
-
-  .book-page {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     padding: 26px 30px;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     box-shadow: var(--shadow);
-    scroll-margin-top: 72px;
+    scroll-margin-top: 74px;
   }
-  .page-top {
+  .sheet-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     padding-bottom: 12px;
     margin-bottom: 14px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
   }
-  .page-crumbs {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .part-pill {
-    font-size: 0.8rem;
+  .sheet-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 0.78rem;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 6px;
-    background: var(--subtle);
-    color: var(--p1);
-    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
   }
-  .part-pill.part2 { color: var(--p2); }
-  .part-pill.part3 { color: var(--p3); }
-  .type-pill {
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-  .page-num-box {
-    font-size: 0.85rem;
-    color: var(--muted);
-    background: var(--subtle);
+  .chip-part1 { color: var(--p1); }
+  .chip-part2 { color: var(--p2); }
+  .chip-part3 { color: var(--p3); }
+  .chip-muted { color: var(--ink-2); font-weight: 600; }
+  .sheet-pg {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    background: var(--surface-2);
     padding: 3px 10px;
     border-radius: 6px;
     white-space: nowrap;
   }
-  .lesson-heading {
+  .sheet-title {
     margin: 0 0 16px;
-    font-size: 1.25rem;
-    color: var(--primary);
-    line-height: 1.45;
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--ink);
   }
 
-  /* Content Elements */
-  .cover-banner {
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    border-right: 4px solid var(--p1);
-    border-radius: 10px;
+  /* Content Blocks */
+  .hero-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-right: 5px solid var(--p1);
+    border-radius: 12px;
     padding: 22px 24px;
   }
-  .part2-banner { border-right-color: var(--p2); }
-  .part3-banner { border-right-color: var(--p3); }
-  .chapter-kicker {
-    font-size: 0.85rem;
+  .p2-accent { border-right-color: var(--p2); }
+  .p3-accent { border-right-color: var(--p3); }
+  .tag-pill {
+    display: inline-block;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--muted);
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 6px;
   }
-  .cover-banner h2 {
-    margin: 6px 0 10px;
-    font-size: 1.45rem;
-    color: var(--text);
-  }
-  .cover-topics {
+  .hero-card h3 { margin: 10px 0 8px; font-size: 1.5rem; font-weight: 800; }
+  .hero-desc { margin: 0 0 16px; color: var(--ink-2); }
+  .index-grid-4 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 10px;
-    margin-top: 16px;
   }
-  .cover-topics div {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    padding: 8px 12px;
-    border-radius: 7px;
-    font-size: 0.9rem;
-  }
-
-  .lead-text {
-    margin: 0 0 14px;
-    font-size: 1rem;
-    color: var(--text);
-  }
-  .concept-card {
-    background: var(--subtle);
-    border: 1px solid var(--border);
+  .idx-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .idx-box span { font-size: 0.78rem; font-weight: 800; color: var(--accent); }
+  .idx-box strong { font-size: 0.9rem; }
+
+  .intro-p { margin: 0 0 14px; color: var(--ink-2); font-weight: 600; }
+  .block-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
     padding: 16px 20px;
     margin-bottom: 14px;
   }
-  .concept-card h4 {
-    margin: 0 0 8px;
-    font-size: 1.05rem;
-    color: var(--primary);
+  .block-card:last-child { margin-bottom: 0; }
+  .block-title { font-weight: 800; font-size: 1.04rem; color: var(--accent); margin-bottom: 8px; }
+  .quote-box {
+    margin: 8px 0 10px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-right: 4px solid var(--accent);
+    border-radius: 8px;
+    font-weight: 700;
   }
-  .concept-card p { margin: 0 0 8px; }
-  .concept-card ul, .concept-card ol { margin: 6px 0 0; padding-right: 20px; }
-  .concept-card li { margin-bottom: 6px; }
+  .note-line { margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-2); }
 
-  blockquote {
-    margin: 8px 0 12px;
-    padding: 10px 16px;
-    background: var(--paper);
-    border-right: 3px solid var(--primary);
-    border-radius: 6px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .explain-note {
-    font-size: 0.93rem;
-    color: var(--muted);
-    margin: 0 !important;
-  }
-  .two-col-mini {
+  .compare-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
     margin-top: 10px;
   }
-  .mini-box {
-    background: var(--paper);
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    border-radius: 7px;
-    font-size: 0.9rem;
+  .soft-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 12px 14px;
   }
+  .soft-box strong { display: block; color: var(--accent); margin-bottom: 4px; }
+  .soft-box p { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
 
-  .numbered-grid {
-    display: grid;
-    gap: 10px;
-  }
-  .num-item {
+  .steps-list { display: grid; gap: 10px; }
+  .step-row {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    background: var(--subtle);
-    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
     padding: 12px 15px;
-    border-radius: 8px;
   }
-  .badge-num {
+  .step-num {
     min-width: 28px;
     height: 28px;
-    border-radius: 50%;
-    background: var(--primary);
+    border-radius: 8px;
+    background: var(--accent);
     color: #fff;
-    font-weight: 700;
-    font-size: 0.85rem;
+    font-weight: 800;
+    font-size: 0.86rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     margin-top: 2px;
   }
-  [data-theme="dark"] .badge-num { color: #0f172a; }
+  [data-theme="dark"] .step-num { color: #0b1120; }
 
-  .clean-table {
+  .data-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
   }
-  .clean-table th, .clean-table td {
-    border: 1px solid var(--border);
+  .data-table th, .data-table td {
+    border: 1px solid var(--line);
     padding: 10px 12px;
     text-align: right;
     vertical-align: top;
   }
-  .clean-table th {
-    background: var(--subtle);
-    color: var(--primary);
-    font-weight: 700;
-  }
+  .data-table th { background: var(--surface-2); color: var(--accent); font-weight: 800; }
 
-  .pillar-cards {
+  .cards-3 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 12px;
   }
-  .pillar {
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    border-radius: 9px;
+  .info-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
     padding: 16px;
   }
-  .pillar-icon { font-size: 1.4rem; margin-bottom: 6px; }
-  .pillar h4 { margin: 0 0 8px; color: var(--primary); font-size: 1.02rem; }
-  .pillar p { margin: 0; font-size: 0.93rem; }
-  .pillar ul { margin: 6px 0 0; padding-right: 18px; font-size: 0.92rem; }
-  .pillar li { margin-bottom: 5px; }
+  .badge-soft {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .info-card h4 { margin: 0 0 6px; font-size: 1.02rem; }
+  .info-card p { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
 
-  .summary-callout {
-    background: var(--primary-light);
-    border: 1px solid var(--border);
-    border-right: 4px solid var(--primary);
-    padding: 12px 16px;
-    border-radius: 8px;
+  .clean-ul, .clean-ol { margin: 6px 0 0; padding-right: 20px; font-size: 0.92rem; }
+  .clean-ul li, .clean-ol li { margin-bottom: 6px; }
+
+  .callout-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-right: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
     font-size: 0.95rem;
+    margin-top: 14px;
   }
 
-  .two-col-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 14px;
+  /* Questions */
+  .q-stack { display: grid; gap: 10px; }
+  .q-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 15px;
   }
-
-  /* Q&A Styling */
-  .qa-list { display: grid; gap: 10px; }
-  .qa-item {
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 16px;
-  }
-  .q-text { font-weight: 700; margin-bottom: 6px; }
-  .a-text { font-size: 0.93rem; color: var(--text); }
-  .ans-right {
+  .q-head { font-weight: 700; margin-bottom: 6px; }
+  .q-ans { font-size: 0.92rem; }
+  .q-opts { font-size: 0.9rem; color: var(--ink-2); }
+  .badge-ok {
     display: inline-block;
-    background: var(--green-bg);
-    color: var(--green);
-    font-weight: 700;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-weight: 800;
     padding: 1px 8px;
-    border-radius: 5px;
+    border-radius: 6px;
   }
-  .ans-wrong {
+  .badge-bad {
     display: inline-block;
-    background: var(--red-bg);
-    color: var(--red);
-    font-weight: 700;
+    background: var(--bad-bg);
+    color: var(--bad);
+    font-weight: 800;
     padding: 1px 8px;
-    border-radius: 5px;
+    border-radius: 6px;
   }
-
-  .mcq-grid { display: grid; gap: 10px; }
-  .mcq-card {
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 16px;
-  }
-  .mcq-q { margin: 0 0 6px; font-weight: 700; }
-  .mcq-opts { margin: 0; font-size: 0.92rem; color: var(--muted); }
-  .correct-opt {
-    color: var(--green);
-    background: var(--green-bg);
-    font-weight: 700;
+  .opt-ok {
+    color: var(--ok);
+    background: var(--ok-bg);
+    font-weight: 800;
     padding: 2px 7px;
-    border-radius: 5px;
+    border-radius: 6px;
   }
 
-  .case-box {
-    background: var(--subtle);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 16px 20px;
+  .case-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 18px 20px;
+    margin-top: 14px;
   }
-  .case-box h4 { margin: 0 0 8px; color: var(--primary); }
-  .case-solution {
+  .case-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .case-card h4 { margin: 0 0 8px; font-size: 1.08rem; }
+  .solution-box {
     margin-top: 12px;
     padding: 12px 16px;
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-right: 3px solid var(--green);
-    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-right: 4px solid var(--ok);
+    border-radius: 8px;
   }
-  .case-solution ol { margin: 6px 0 0; padding-right: 20px; }
+  .solution-box p { margin: 6px 0 0; font-size: 0.93rem; }
 
-  .page-bottom {
+  .sheet-foot {
     margin-top: 18px;
     padding-top: 10px;
-    border-top: 1px dashed var(--border);
+    border-top: 1px dashed var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.83rem;
-    color: var(--muted);
+    color: var(--ink-2);
   }
-  .mini-toc-btn {
+  .link-btn {
     background: none;
     border: none;
-    color: var(--primary);
-    font-weight: 600;
+    color: var(--accent);
+    font-family: inherit;
+    font-weight: 700;
     cursor: pointer;
     padding: 0;
-    font-size: 0.85rem;
   }
-  .mini-toc-btn:hover { text-decoration: underline; }
+  .link-btn:hover { text-decoration: underline; }
 
   @media print {
-    .navbar, .toc-drawer, .mini-toc-btn { display: none !important; }
-    .book-page { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    .topbar, .toc-wrap, .link-btn { display: none !important; }
+    .sheet { break-inside: avoid; box-shadow: none; }
     body { background: #fff; color: #000; }
   }
 </style>
 </head>
 <body>
 
-<nav class="navbar">
-  <div class="navbar-inner">
-    <div class="nav-left">
-      <button type="button" class="toc-toggle-btn" id="tocToggleBtn" onclick="toggleToc()">
-        📑 <span id="tocBtnLabel">إظهار الفهرس والبحث</span>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="bar-group">
+      <button type="button" class="btn-toc" onclick="setToc()">
+        📑 <span id="tocBtnText">إظهار الفهرس</span>
       </button>
-      <div class="part-bookmarks">
-        <a href="#page-1" class="bm-link" data-bm="part1">Part 1 (1–9)</a>
-        <a href="#page-10" class="bm-link" data-bm="part2">Part 2 (10–15)</a>
-        <a href="#page-16" class="bm-link" data-bm="part3">Part 3 (16–22)</a>
-      </div>
+      <a href="#page-1" class="pill-nav" data-p="part1">Part 1 (1–9)</a>
+      <a href="#page-10" class="pill-nav" data-p="part2">Part 2 (10–15)</a>
+      <a href="#page-16" class="pill-nav" data-p="part3">Part 3 (16–22)</a>
     </div>
 
-    <div class="nav-right">
-      <span class="live-counter" id="liveCounter">صفحة 1 / 22</span>
-      <form class="goto-form" onsubmit="goToPage(event)">
-        <input type="number" id="pgInput" min="1" max="22" placeholder="ص..." aria-label="رقم الصفحة">
-        <button type="submit">اذهب</button>
+    <div class="bar-group">
+      <span class="pg-badge" id="pgCounter">صفحة 1 / 22</span>
+      <form class="jump-box" onsubmit="jumpToPage(event)">
+        <input type="number" id="jumpInput" min="1" max="22" placeholder="ص...">
+        <button type="submit" class="btn-ghost">اذهب</button>
       </form>
-      <button type="button" class="icon-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">🌓</button>
+      <button type="button" class="btn-ghost" onclick="flipTheme()" title="تبديل الوضع">🌓</button>
     </div>
   </div>
-</nav>
+</header>
 
-<!-- Collapsible TOC Drawer (Hidden by default so content is clean, opens/closes anytime) -->
-<div class="toc-drawer" id="tocDrawer">
-  <div class="toc-panel">
-    <div class="toc-panel-top">
-      <h3>📑 الفهرس والبحث السريع</h3>
-      <div class="toc-actions">
-        <input type="search" id="searchInput" class="search-field" placeholder="ابحث باسم الدرس، مصطلح، أو رقم صفحة..." oninput="runSearch()">
-        <button type="button" class="hide-toc-btn" onclick="toggleToc(false)">✕ إخفاء الفهرس</button>
+<!-- الفهرس مخفي افتراضياً ويُفتح/يُخفى بزر الفهرس -->
+<div class="toc-wrap" id="tocWrap">
+  <div class="toc-card">
+    <div class="toc-header">
+      <h3>📑 فهرس المحتويات والبحث</h3>
+      <div class="toc-controls">
+        <input type="search" id="tocSearch" class="toc-search" placeholder="ابحث بدرس أو كلمة أو رقم صفحة..." oninput="filterToc()">
+        <button type="button" class="btn-hide" onclick="setToc(false)">✕ إخفاء الفهرس</button>
       </div>
     </div>
-    <div class="search-hint" id="searchHint">اختر أي درس للانتقال المباشر أو اكتب في خانة البحث لتصفية الصفحات (22 صفحة).</div>
+    <div class="toc-status" id="tocStatus">اضغط على أي درس للانتقال المباشر (22 صفحة).</div>
     
-    <div class="toc-part-block">
-      <div class="toc-part-head">
-        <span>الفصل الأول — Part 1: طبيعة الإدارة وخصائصها (صفحات 1 – 9)</span>
-        <a href="#page-1" onclick="closeTocOnMobile()">بداية الجزء ←</a>
+    <div class="toc-group">
+      <div class="toc-group-bar">
+        <span>الفصل الأول • Part 1: طبيعة الإدارة وخصائصها (ص 1 – 9)</span>
+        <a href="#page-1" onclick="setToc(false)">انتقال ←</a>
       </div>
-      <div class="toc-rows">
-            <a href="#page-1" class="toc-row" data-page="1" onclick="closeTocOnMobile()">
-              <span class="toc-tag">غلاف الفصل</span>
-              <span class="toc-name">طبيعة الإدارة وخصائصها (مقدمة)</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 1</span>
+      <div class="toc-group-list">
+            <a href="#page-1" class="toc-link" data-page="1" onclick="setToc(false)">
+              <span class="toc-badge">مدخل الفصل</span>
+              <span class="toc-label">طبيعة الإدارة وخصائصها</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 1</span>
             </a>
             
-            <a href="#page-2" class="toc-row" data-page="2" onclick="closeTocOnMobile()">
-              <span class="toc-tag">شرح الدرس</span>
-              <span class="toc-name">أولاً: مفهوم الإدارة (تعريف Stoner والتعريف الشامل)</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 2</span>
+            <a href="#page-2" class="toc-link" data-page="2" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">مفهوم الإدارة (Stoner والتعريف الشامل)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 2</span>
             </a>
             
-            <a href="#page-3" class="toc-row" data-page="3" onclick="closeTocOnMobile()">
-              <span class="toc-tag">شرح الدرس</span>
-              <span class="toc-name">مقومات وعناصر مفهوم الإدارة</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 3</span>
+            <a href="#page-3" class="toc-link" data-page="3" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">المقومات الستة لمفهوم الإدارة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 3</span>
             </a>
             
-            <a href="#page-4" class="toc-row" data-page="4" onclick="closeTocOnMobile()">
-              <span class="toc-tag">شرح الدرس</span>
-              <span class="toc-name">ثانياً: خصائص الإدارة الثمانية</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 4</span>
+            <a href="#page-4" class="toc-link" data-page="4" onclick="setToc(false)">
+              <span class="toc-badge">جدول شرح</span>
+              <span class="toc-label">خصائص الإدارة الثمانية</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 4</span>
             </a>
             
-            <a href="#page-5" class="toc-row" data-page="5" onclick="closeTocOnMobile()">
-              <span class="toc-tag">شرح الدرس</span>
-              <span class="toc-name">ثالثاً: أهمية الإدارة للمنظمات</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 5</span>
+            <a href="#page-5" class="toc-link" data-page="5" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">أهمية الإدارة للمنظمات</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 5</span>
             </a>
             
-            <a href="#page-6" class="toc-row" data-page="6" onclick="closeTocOnMobile()">
-              <span class="toc-tag">شرح الدرس</span>
-              <span class="toc-name">رابعاً: الإدارة بين العلم والفن</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 6</span>
+            <a href="#page-6" class="toc-link" data-page="6" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">الإدارة بين العلم والفن</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 6</span>
             </a>
             
-            <a href="#page-7" class="toc-row" data-page="7" onclick="closeTocOnMobile()">
-              <span class="toc-tag">بنك الأسئلة</span>
-              <span class="toc-name">تدريبات Part 1 — السؤال الأول: صح أم خطأ مع التصويب</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 7</span>
+            <a href="#page-7" class="toc-link" data-page="7" onclick="setToc(false)">
+              <span class="toc-badge">أسئلة محلولة</span>
+              <span class="toc-label">تدريبات Part 1 — صح أم خطأ مع التصويب</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 7</span>
             </a>
             
-            <a href="#page-8" class="toc-row" data-page="8" onclick="closeTocOnMobile()">
-              <span class="toc-tag">بنك الأسئلة</span>
-              <span class="toc-name">تدريبات Part 1 — السؤال الثاني: اختر الإجابة الصحيحة (1 - 9)</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 8</span>
+            <a href="#page-8" class="toc-link" data-page="8" onclick="setToc(false)">
+              <span class="toc-badge">أسئلة محلولة</span>
+              <span class="toc-label">تدريبات Part 1 — اختر الإجابة الصحيحة (1 - 9)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 8</span>
             </a>
             
-            <a href="#page-9" class="toc-row" data-page="9" onclick="closeTocOnMobile()">
-              <span class="toc-tag">حالة عملية</span>
-              <span class="toc-name">تدريبات Part 1 — السؤال الثالث (مقالي) والرابع (حالة عملية)</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 9</span>
+            <a href="#page-9" class="toc-link" data-page="9" onclick="setToc(false)">
+              <span class="toc-badge">حالة عملية</span>
+              <span class="toc-label">أسئلة مقالية وحالة عملية (اختيار مدير مستشفى)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 9</span>
             </a>
             </div>
     </div>
     
-    <div class="toc-part-block">
-      <div class="toc-part-head">
-        <span>الفصل الأول — Part 2: المدير ووظائفه وأدواره ومهاراته (صفحات 10 – 15)</span>
-        <a href="#page-10" onclick="closeTocOnMobile()">بداية الجزء ←</a>
+    <div class="toc-group">
+      <div class="toc-group-bar">
+        <span>الفصل الأول • Part 2: المدير ووظائفه وأدواره ومهاراته (ص 10 – 15)</span>
+        <a href="#page-10" onclick="setToc(false)">انتقال ←</a>
       </div>
-      <div class="toc-rows">
-            <a href="#page-10" class="toc-row" data-page="10" onclick="closeTocOnMobile()">
-              <span class="toc-tag">غلاف الفصل</span>
-              <span class="toc-name">المدير وتصنيفاته ووظائفه وأدواره ومهاراته (مقدمة)</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 10</span>
+      <div class="toc-group-list">
+            <a href="#page-10" class="toc-link" data-page="10" onclick="setToc(false)">
+              <span class="toc-badge">مدخل الفصل</span>
+              <span class="toc-label">المدير: تصنيفاته، وظائفه، أدواره، ومهاراته</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 10</span>
             </a>
             
-            <a href="#page-11" class="toc-row" data-page="11" onclick="closeTocOnMobile()">
-              <span class="toc-tag">شرح الدرس</span>
-              <span class="toc-name">أولاً: من هو المدير؟ وتصنيف المديرين</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 11</span>
+            <a href="#page-11" class="toc-link" data-page="11" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">من هو المدير؟ وتصنيفاته الثلاثة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 11</span>
             </a>
             
-            <a href="#page-12" class="toc-row" data-page="12" onclick="closeTocOnMobile()">
-              <span class="toc-tag">شرح الدرس</span>
-              <span class="toc-name">ثانياً: الوظائف الأساسية للمدير</span>
-              <span class="toc-line"></span>
-              <span class="toc-pg">ص 12</span>
+            <a href="#page-12" class="toc-link" data-page="12" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">الوظائف الأساسية للمدير</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 12</span>
             </a>
             
-            <a لبداية القسم ←</a>
+            <a href="#page-13" class="toc-link" data-page="13" onclick="setToc(false)">
+              <span class="toc-badge">جدول شرح</span>
+              <span class="toc-label">أدوار المديرين العشرة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 13</span>
+            </a>
+          ht: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  [data-theme="dark"] .step-num { color: #0b1120; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .data-table th, .data-table td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: right;
+    vertical-align: top;
+  }
+  .data-table th { background: var(--surface-2); color: var(--accent); font-weight: 800; }
+
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .info-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 16px;
+  }
+  .badge-soft {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .info-card h4 { margin: 0 0 6px; font-size: 1.02rem; }
+  .info-card p { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+
+  .clean-ul, .clean-ol { margin: 6px 0 0; padding-right: 20px; font-size: 0.92rem; }
+  .clean-ul li, .clean-ol li { margin-bottom: 6px; }
+
+  .callout-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-right: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    margin-top: 14px;
+  }
+
+  /* Questions */
+  .q-stack { display: grid; gap: 10px; }
+  .q-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 15px;
+  }
+  .q-head { font-weight: 700; margin-bottom: 6px; }
+  .q-ans { font-size: 0.92rem; }
+  .q-opts { font-size: 0.9rem; color: var(--ink-2); }
+  .badge-ok {
+    display: inline-block;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 6px;
+  }
+  .badge-bad {
+    display: inline-block;
+    background: var(--bad-bg);
+    color: var(--bad);
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 6px;
+  }
+  .opt-ok {
+    color: var(--ok);
+    background: var(--ok-bg);
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .case-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 18px 20px;
+    margin-top: 14px;
+  }
+  .case-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .case-card h4 { margin: 0 0 8px; font-size: 1.08rem; }
+  .solution-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-right: 4px solid var(--ok);
+    border-radius: 8px;
+  }
+  .solution-box p { margin: 6px 0 0; font-size: 0.93rem; }
+
+  .sheet-foot {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.83rem;
+    color: var(--ink-2);
+  }
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+  }
+  .link-btn:hover { text-decoration: underline; }
+
+  @media print {
+    .topbar, .toc-wrap, .link-btn { display: none !important; }
+    .sheet { break-inside: avoid; box-shadow: none; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="bar-group">
+      <button type="button" class="btn-toc" onclick="setToc()">
+        📑 <span id="tocBtnText">إظهار الفهرس</span>
+      </button>
+      <a href="#page-1" class="pill-nav" data-p="part1">Part 1 (1–9)</a>
+      <a href="#page-10" class="pill-nav" data-p="part2">Part 2 (10–15)</a>
+      <a href="#page-16" class="pill-nav" data-p="part3">Part 3 (16–22)</a>
+    </div>
+
+    <div class="bar-group">
+      <span class="pg-badge" id="pgCounter">صفحة 1 / 22</span>
+      <form class="jump-box" onsubmit="jumpToPage(event)">
+        <input type="number" id="jumpInput" min="1" max="22" placeholder="ص...">
+        <button type="submit" class="btn-ghost">اذهب</button>
+      </form>
+      <button type="button" class="btn-ghost" onclick="flipTheme()" title="تبديل الوضع">🌓</button>
+    </div>
+  </div>
+</header>
+
+<!-- الفهرس مخفي افتراضياً ويُفتح/يُخفى بزر الفهرس -->
+<div class="toc-wrap" id="tocWrap">
+  <div class="toc-card">
+    <div class="toc-header">
+      <h3>📑 فهرس المحتويات والبحث</h3>
+      <div class="toc-controls">
+        <input type="search" id="tocSearch" class="toc-search" placeholder="ابحث بدرس أو كلمة أو رقم صفحة..." oninput="filterToc()">
+        <button type="button" class="btn-hide" onclick="setToc(false)">✕ إخفاء الفهرس</button>
       </div>
-      <div class="toc-list">
-        
-            <a href="#page-30" class="toc-item" data-page="30" data-part="part3">
-              <span class="toc-title">غلاف: الفصل الثالث — منظمات الأعمال (Part 3)</span>
+    </div>
+    <div class="toc-status" id="tocStatus">اضغط على أي درس للانتقال المباشر (22 صفحة).</div>
+    
+    <div class="toc-group">
+      <div class="toc-group-bar">
+        <span>الفصل الأول • Part 1: طبيعة الإدارة وخصائصها (ص 1 – 9)</span>
+        <a href="#page-1" onclick="setToc(false)">انتقال ←</a>
+      </div>
+      <div class="toc-group-list">
+            <a href="#page-1" class="toc-link" data-page="1" onclick="setToc(false)">
+              <span class="toc-badge">مدخل الفصل</span>
+              <span class="toc-label">طبيعة الإدارة وخصائصها</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 1</span>
+            </a>
+            
+            <a href="#page-2" class="toc-link" data-page="2" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">مفهوم الإدارة (Stoner والتعريف الشامل)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 2</span>
+            </a>
+            
+            <a href="#page-3" class="toc-link" data-page="3" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">المقومات الستة لمفهوم الإدارة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 3</span>
+            </a>
+            
+            <a href="#page-4" class="toc-link" data-page="4" onclick="setToc(false)">
+              <span class="toc-badge">جدول شرح</span>
+              <span class="toc-label">خصائص الإدارة الثمانية</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 4</span>
+            </a>
+            
+            <a href="#page-5" class="toc-link" data-page="5" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">أهمية الإدارة للمنظمات</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 5</span>
+            </a>
+            
+            <a href="#page-6" class="toc-link" data-page="6" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">الإدارة بين العلم والفن</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 6</span>
+            </a>
+            
+            <a href="#page-7" class="toc-link" data-page="7" onclick="setToc(false)">
+              <span class="toc-badge">أسئلة محلولة</span>
+              <span class="toc-label">تدريبات Part 1 — صح أم خطأ مع التصويب</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 7</span>
+            </a>
+            
+            <a href="#page-8" class="toc-link" data-page="8" onclick="setToc(false)">
+              <span class="toc-badge">أسئلة محلولة</span>
+              <span class="toc-label">تدريبات Part 1 — اختر الإجابة الصحيحة (1 - 9)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 8</span>
+            </a>
+            
+            <a href="#page-9" class="toc-link" data-page="9" onclick="setToc(false)">
+              <span class="toc-badge">حالة عملية</span>
+              <span class="toc-label">أسئلة مقالية وحالة عملية (اختيار مدير مستشفى)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 9</span>
+            </a>
+            </div>
+    </div>
+    
+    <div class="toc-group">
+      <div class="toc-group-bar">
+        <span>الفصل الأول • Part 2: المدير ووظائفه وأدواره ومهاراته (ص 10 – 15)</span>
+        <a href="#page-10" onclick="setToc(false)">انتقال ←</a>
+      </div>
+      <div class="toc-group-list">
+            <a href="#page-10" class="toc-link" data-page="10" onclick="setToc(false)">
+              <span class="toc-badge">مدخل الفصل</span>
+              <span class="toc-label">المدير: تصنيفاته، وظائفه، أدواره، ومهاراته</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 10</span>
+            </a>
+            
+            <a href="#page-11" class="toc-link" data-page="11" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">من هو المدير؟ وتصنيفاته الثلاثة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 11</span>
+            </a>
+            
+            <a href="#page-12" class="toc-link" data-page="12" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">الوظائف الأساسية للمدير</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 12</span>
+            </a>
+            
+            <a href="#page-13" class="toc-link" data-page="13" onclick="setToc(false)">
+              <span class="toc-badge">جدول شرح</span>
+              <span class="toc-label">أدوار المديرين العشرة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 13</span>
+            </a>
+            
+            <a href="#page-14" class="toc-link" data-page="14" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">المهارات الإدارية الأساسية الثلاث</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 14</span>
+            </a>
+            
+            <a href="#page-15" class="toc-link" data-page="15" onclick="setToc(false)">
+              <span class="toc-badge">أسئلة محلولة</span>
+              <span class="toc-label">تدريبات Part 2 — صح أم خطأ مع التصويب (1 - 13)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 15</span>
+            </a>
+            </div>
+    </div>
+    
+    <div class="toc-group">
+      <div class="toc-group-bar">
+        <span>الفصل الثالث • Part 3: منظمات الأعمال وأبعادها ونظمها (ص 16 – 22)</span>
+        <a href="#page-16" onclick="setToc(false)">انتقال ←</a>
+      </div>
+      <div class="toc-group-list">
+            <a href="#page-16" class="toc-link" data-page="16" onclick="setToc(false)">
+              <span class="toc-badge">مدخل الفصل</span>
+              <span class="toc-label">منظمات الأعمال: مفهومها، نظمها، وأبعادها</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 16</span>
+            </a>
+            
+            <a href="#page-17" class="toc-link" data-page="17" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">مفهوم المنظمة وأبعادها الأربعة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 17</span>
+            </a>
+            
+            <a href="#page-18" class="toc-link" data-page="18" onclick="setToc(false)">
+              <span class="toc-badge">جدول مقارنة</span>
+              <span class="toc-label">المنظمات كأنظمة: النظام المغلق والمفتوح</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 18</span>
+            </a>
+            
+            <a href="#page-19" class="toc-link" data-page="19" onclick="setToc(false)">
+              <span class="toc-badge">شرح مفصل</span>
+              <span class="toc-label">النظم الفرعية الخمسة في المنظمة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 19</span>
+            </a>
+            
+            <a href="#page-20" class="toc-link" data-page="20" onclick="setToc(false)">
+              <span class="toc-badge">مقارنة شاملة</span>
+              <span class="toc-label">الأبعاد الهيكلية والموقفية لتصميم المنظمة</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 20</span>
+            </a>
+            
+            <a href="#page-21" class="toc-link" data-page="21" onclick="setToc(false)">
+              <span class="toc-badge">أسئلة محلولة</span>
+              <span class="toc-label">تدريبات Part 3 — اختر الإجابة الصحيحة (1 - 9)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 21</span>
+            </a>
+            
+            <a href="#page-22" class="toc-link" data-page="22" onclick="setToc(false)">
+              <span class="toc-badge">أسئلة محلولة</span>
+              <span class="toc-label">تدريبات Part 3 — اختر الإجابة الصحيحة (10 - 17)</span>
+              <span class="toc-dots"></span>
+              <span class="toc-page">ص 22</span>
+            </a>
+            </div>
+    </div>
+    
+  </div>
+</div>
+
+<main class="container">
+  
+    <article class="sheet" id="page-1" data-page="1" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">مدخل الفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>1</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">طبيعة الإدارة وخصائصها</h2>
+      <div class="sheet-body">
+        <div class="hero-card">
+          <span class="tag-pill">مبادئ الإدارة • الفصل الأول (الجزء الأول)</span>
+          <h3>طبيعة الإدارة وخصائصها</h3>
+          <p class="hero-desc">مرجع منظم يغطي مفهوم الإدارة ومقوماتها، وخصائصها الثمانية، وأهميتها للمنظمات، والعلاقة بين العلم والفن في الإدارة، متبوعاً بأسئلة محلولة وحالة عملية.</p>
+          <div class="index-grid-4">
+            <div class="idx-box"><span>01</span><strong>مفهوم الإدارة ومقوماتها</strong></div>
+            <div class="idx-box"><span>02</span><strong>خصائص الإدارة الثمانية</strong></div>
+            <div class="idx-box"><span>03</span><strong>أهمية الإدارة للمنظمات</strong></div>
+            <div class="idx-box"><span>04</span><strong>الإدارة بين العلم والفن</strong></div>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 1 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-2" data-page="2" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>2</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">مفهوم الإدارة (Stoner والتعريف الشامل)</h2>
+      <div class="sheet-body">
+        <div class="block-card">
+          <div class="block-title">أولاً: تعريف Stoner للإدارة</div>
+          <blockquote class="quote-box">«الإدارة هي عملية التخطيط والتنظيم والقيادة والرقابة على جهود كل الأفراد، وكذلك استخدام الموارد الأخرى لتحقيق الأهداف التنظيمية.»</blockquote>
+          <p class="note-line"><strong>المعنى الأساسي:</strong> الإدارة ليست مجرد إصدار أوامر، بل منظومة متكاملة من 4 وظائف تُمارس على الأفراد والموارد لبلوغ أهداف المنظمة.</p>
+        </div>
+
+        <div class="block-card">
+          <div class="block-title">ثانياً: التعريف المبسط والشامل</div>
+          <p>هي <strong>مجموعة من الأنشطة</strong> (تخطيط، تنظيم، قيادة، رقابة) اللازمة لتوجيه الجهد الجماعي المشترك في أية منظمة بقصد تحقيق أهداف محددة ومرسومة <strong>بأقصى قدر من الفعالية والكفاءة</strong>، في ضوء <strong>المتغيرات البيئية السائدة</strong>.</p>
+          <div class="compare-2">
+            <div class="soft-box">
+              <strong>الفعالية (Effectiveness)</strong>
+              <p>القدرة على تحقيق الأهداف المحددة والوصول للنتائج المطلوبة (فعل الأشياء الصحيحة).</p>
+            </div>
+            <div class="soft-box">
+              <strong>الكفاءة (Efficiency)</strong>
+              <p>حسن استخدام الموارد المتاحة بأقل وقت وتكلفة وجهد (فعل الأشياء بطريقة صحيحة).</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 2 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-3" data-page="3" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>3</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">المقومات الستة لمفهوم الإدارة</h2>
+      <div class="sheet-body">
+        <p class="intro-p">من التعريف الشامل للإدارة نستخلص <strong>ستة مقومات جوهرية</strong> تميز العملية الإدارية:</p>
+        <div class="steps-list">
+          <div class="step-row"><span class="step-num">1</span><div><strong>تعدد وتكامل الأنشطة:</strong> الإدارة ليست نشاطاً واحداً معزولاً، بل عملية ذات جوانب متعددة ومتداخلة (تخطيط، تنظيم، قيادة، رقابة).</div></div>
+          <div class="step-row"><span class="step-num">2</span><div><strong>التركيز على الجهد الجماعي:</strong> تتعامل الإدارة مع العمل الجماعي المشترك المنظم داخل المنظمة.</div></div>
+          <div class="step-row"><span class="step-num">3</span><div><strong>ضرورة وجود هدف:</strong> لا تقوم إدارة بلا هدف أو مجموعة أهداف واضحة ومحددة مسبقاً.</div></div>
+          <div class="step-row"><span class="step-num">4</span><div><strong>إنجاز الأعمال عبر الآخرين:</strong> تتحقق الأهداف التنظيمية من خلال توجيه وتنسيق مجهودات العاملين.</div></div>
+          <div class="step-row"><span class="step-num">5</span><div><strong>أصالة دور القيادة:</strong> القيادة ركن أساسي وجزء لا يتجزأ من العملية الإدارية.</div></div>
+          <div class="step-row"><span class="step-num">6</span><div><strong>إدارة خليط الموارد:</strong> توظف الإدارة موارد متنوعة تشمل الموارد البشرية والمادية والطبيعية.</div></div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 3 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-4" data-page="4" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">جدول شرح</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>4</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">خصائص الإدارة الثمانية</h2>
+      <div class="sheet-body">
+        <p class="intro-p">تتصف الإدارة بثماني خصائص رئيسية توضح كيف تعمل وأين تُمارس:</p>
+        <table class="data-table">
+          <thead><tr><th style="width:55px">م</th><th style="width:230px">الخاصية</th><th>الشرح والتوضيح</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>نشاط إنساني</strong></td><td>ترتكز أساساً على التفاعل مع الأفراد وتوجيه سلوكهم وجهودهم.</td></tr>
+            <tr><td>2</td><td><strong>عملية مستمرة</strong></td><td>لا تنتهي بتحقيق هدف، بل تستمر وتتجدد باستمرار عبر وظائف الإدارة.</td></tr>
+            <tr><td>3</td><td><strong>طابع حتمي</strong></td><td>ضرورة لا غنى عنها في أي تجمع بشري منظم لتفادي العشوائية.</td></tr>
+            <tr><td>4</td><td><strong>شمولية النشاط الإداري</strong></td><td>تُطبق في كافة أنواع المنظمات ومختلف مستوياتها الإدارية.</td></tr>
+            <tr><td>5</td><td><strong>عالمية أو دولية المبادئ</strong></td><td>مبادئها الأساسية قابلة للتطبيق في بيئات وثقافات متعددة مع التكيّف.</td></tr>
+            <tr><td>6</td><td><strong>المسؤولية عن الموارد</strong></td><td>تتولى الحفاظ على الموارد المتاحة واستثمارها بكفاءة.</td></tr>
+            <tr><td>7</td><td><strong>تتصف بالتغير</strong></td><td>تتطور باستمرار استجابةً للمتغيرات البيئية والتكنولوجية والاقتصادية.</td></tr>
+            <tr><td>8</td><td><strong>علم جامع</strong></td><td>تستمد مفاهيمها وأدواتها من علوم متعددة كالنفس والاجتماع والاقتصاد.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 4 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-5" data-page="5" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>5</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">أهمية الإدارة للمنظمات</h2>
+      <div class="sheet-body">
+        <p class="intro-p">تظهر أهمية الإدارة في حياة المنظمات من خلال <strong>ثلاث ركائز أساسية</strong>:</p>
+        <div class="cards-3">
+          <div class="info-card">
+            <div class="badge-soft">المحور الأول</div>
+            <h4>تسيير الأعمال</h4>
+            <p>تُعد الأداة الرئيسية لتنظيم وتسيير كافة الأنشطة والعمليات اليومية داخل المنظمة بسلاسة.</p>
+          </div>
+          <div class="info-card">
+            <div class="badge-soft">المحور الثاني</div>
+            <h4>تحقيق الأهداف</h4>
+            <p>تتحمل مسؤولية إنجاز الأهداف المتنوعة للمنظمة والعاملين والأطراف المرتبطة بها.</p>
+          </div>
+          <div class="info-card">
+            <div class="badge-soft">المحور الثالث</div>
+            <h4>البقاء والاستمرارية</h4>
+            <p>تضمن بقاء المنظمة ونموها واستمراريتها وسط التحديات والمتغيرات المتلاحقة.</p>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 5 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-6" data-page="6" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>6</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">الإدارة بين العلم والفن</h2>
+      <div class="sheet-body">
+        <div class="block-card">
+          <div class="block-title">1. الجانب العلمي للإدارة (Science)</div>
+          <p><strong>تعريف العلم:</strong> معرفة منظمة تم تجميعها وتحليلها وقبولها في فرع معين وصياغتها في قواعد ونظريات موضوعية لا تقبل الجدل أو التحيز.</p>
+          <p><strong>مؤشرات علمية الإدارة:</strong></p>
+          <ul class="clean-ul">
+            <li>الاستناد إلى العلوم الإنسانية (علم النفس، السلوك، الاجتماع) لفهم سلوك البشر المتباينين.</li>
+            <li>الالتزام بأسس اقتصادية رشيدة مستمدة من نظريات علم الاقتصاد.</li>
+            <li>استخدام الأسلوب العلمي عبر ملاحظة الظواهر والمشكلات وتحليلها ومعرفة أسبابها لوضع مبادئ للتعامل معها.</li>
+          </ul>
+        </div>
+
+        <div class="block-card">
+          <div class="block-title">2. الجانب الفني للإدارة (Art)</div>
+          <p>يعني <strong>توظيف القدرات والمهارات والمواهب الشخصية</strong> للوصول إلى النتائج المطلوبة بأفضل صورة، خاصة أن التعامل مع البشر يتطلب مهارات اتصال وقيادة تختلف من مدير لآخر.</p>
+        </div>
+
+        <div class="callout-box">
+          <strong>الخلاصة الجامعة:</strong> العلم والفن <strong>متلازمان ومتكاملان</strong>؛ العلم يضع القواعد والنظريات، والفن يطبقها بمرونة وفعالية. لذلك فالإدارة <strong>«علم وفن معاً، أو فن تطبيق العلم»</strong>.
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 6 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-7" data-page="7" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">أسئلة محلولة</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>7</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">تدريبات Part 1 — صح أم خطأ مع التصويب</h2>
+      <div class="sheet-body">
+        <p class="intro-p">حدد صحة أو خطأ كل عبارة مع تصحيح الخطأ:</p>
+        <div class="q-stack">
+          <div class="q-box">
+            <div class="q-head">1. تعتبر الإدارة نشاطاً واحداً غير متعدد الجوانب.</div>
+            <div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> الإدارة عملية ذات جوانب متعددة ومتداخلة (تخطيط، تنظيم، قيادة، رقابة).</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">2. تعتمد الإدارة على الجهد الفردي في تحقيق الأهداف المرجوة.</div>
+            <div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> تعتمد على الجهد الجماعي المشترك وتُحقق الأهداف عبر مجهودات الآخرين.</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">3. تسعى الإدارة إلى تحقيق الأهداف التنظيمية من خلال الاستخدام الفعال والكفء للموارد المتاحة.</div>
+            <div class="q-ans"><span class="badge-ok">✓ صح</span></div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">4. تقتصر أهمية الإدارة على إنجاز الأعمال اليومية داخل المنظمة فقط.</div>
+            <div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> تشمل أيضاً تحقيق أهداف المنظمة وضمان بقائها واستمراريتها في ظل التحديات.</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">5. ليس من الضروري وجود أهداف متعلقة بعملية الإدارة.</div>
+            <div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> وجود هدف أو مجموعة أهداف أمر ضروري لقيام الإدارة.</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">6. القيادة جزء لا يتجزأ من عملية الإدارة.</div>
+            <div class="q-ans"><span class="badge-ok">✓ صح</span></div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">7. يقتصر الجانب الفني للإدارة على معرفة القواعد والنظريات الإدارية دون الحاجة إلى المهارات.</div>
+            <div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> القواعد والنظريات تمثل الجانب <em>العلمي</em>، بينما الجانب <em>الفني</em> هو استخدام القدرات والمهارات والمواهب الشخصية.</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">8. يساعد الأسلوب العلمي في الإدارة على ملاحظة المشكلات الإدارية وتحليلها والتوصل إلى أسبابها.</div>
+            <div class="q-ans"><span class="badge-ok">✓ صح</span></div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">9. العلم والفن جانبان متعارضان لا يمكن الجمع بينهما في الإدارة.</div>
+            <div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> العلم والفن جانبان متلازمان ومتكاملان في الإدارة.</div>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 7 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-8" data-page="8" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">أسئلة محلولة</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>8</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">تدريبات Part 1 — اختر الإجابة الصحيحة (1 - 9)</h2>
+      <div class="sheet-body">
+        <div class="q-stack">
+          <div class="q-box">
+            <div class="q-head">1. وفقاً لتعريف Stoner تتضمن العملية الإدارية:</div>
+            <div class="q-opts">أ) التخطيط والتنظيم فقط &nbsp;|&nbsp; <span class="opt-ok">ب) التخطيط والتنظيم والقيادة والرقابة</span> &nbsp;|&nbsp; ج) الرقابة والتمويل فقط &nbsp;|&nbsp; د) الإنتاج والتسويق فقط</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">2. أيٌّ مما يلي يُعد عنصراً أساسياً في عملية الإدارة؟</div>
+            <div class="q-opts">أ) غياب الأهداف &nbsp;|&nbsp; ب) العمل الفردي فقط &nbsp;|&nbsp; <span class="opt-ok">ج) وجود هدف أو مجموعة من الأهداف</span> &nbsp;|&nbsp; د) الاستغناء عن الموارد البشرية</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">3. أيٌّ مما يلي يُعبّر عن إحدى خصائص الإدارة؟</div>
+            <div class="q-opts">أ) نشاط مؤقت ينتهي بتحقيق هدف واحد &nbsp;|&nbsp; <span class="opt-ok">ب) نشاط إنساني وعملية مستمرة</span> &nbsp;|&nbsp; ج) نشاط يقتصر على المنظمات الكبيرة &nbsp;|&nbsp; د) نشاط لا يتأثر بالتغيرات</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">4. تتمثل إحدى أهم وظائف وأدوار الإدارة في:</div>
+            <div class="q-opts">أ) منع التعاون بين العاملين &nbsp;|&nbsp; ب) زيادة الموارد دون تخطيط &nbsp;|&nbsp; <span class="opt-ok">ج) تحقيق أهداف المنظمة وإنجازها</span> &nbsp;|&nbsp; د) تجاهل التغيرات البيئية</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">5. أيٌّ من العلوم التالية تستفيد منه الإدارة في التعامل مع الأفراد؟</div>
+            <div class="q-opts">أ) علم النفس &nbsp;|&nbsp; ب) علم السلوك &nbsp;|&nbsp; ج) علم الاجتماع &nbsp;|&nbsp; <span class="opt-ok">د) جميع ما سبق</span></div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">6. تعتمد الإدارة الحديثة على الأسلوب العلمي من خلال:</div>
+            <div class="q-opts">أ) اتخاذ القرارات دون دراسة &nbsp;|&nbsp; <span class="opt-ok">ب) ملاحظة المشكلات وتحليلها والتوصل إلى أسبابها</span> &nbsp;|&nbsp; ج) الاعتماد على الحدس فقط &nbsp;|&nbsp; د) تجاهل أسباب المشكلات</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">7. يرجع الاهتمام بالجانب الفني للإدارة إلى أن:</div>
+            <div class="q-opts"><span class="opt-ok">أ) التعامل مع العنصر البشري يتطلب مهارات متعددة</span> &nbsp;|&nbsp; ب) الإدارة لا تحتاج للتعامل مع الأفراد &nbsp;|&nbsp; ج) جميع المديرين يمتلكون القدرات نفسها &nbsp;|&nbsp; د) القواعد الإدارية لا تطبق عملياً</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">8. ما الدور الأساسي للعلم في العملية الإدارية؟</div>
+            <div class="q-opts">أ) استبدال المهارات الشخصية بالكامل &nbsp;|&nbsp; <span class="opt-ok">ب) تحديد المبادئ والقواعد والنظريات التي ينبغي الالتزام بها</span> &nbsp;|&nbsp; ج) إلغاء دور المدير &nbsp;|&nbsp; د) منع الاجتهاد</div>
+          </div>
+          <div class="q-box">
+            <div class="q-head">9. يمكن وصف الإدارة في النهاية بأنها:</div>
+            <div class="q-opts">أ) علم فقط &nbsp;|&nbsp; ب) فن فقط &nbsp;|&nbsp; <span class="opt-ok">ج) علم وفن، أو فن تطبيق العلم</span> &nbsp;|&nbsp; د) مجموعة من الأعمال العشوائية</div>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 8 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-9" data-page="9" data-part="part1">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part1">الفصل الأول — Part 1</span>
+          <span class="chip chip-muted">حالة عملية</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>9</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">أسئلة مقالية وحالة عملية (اختيار مدير مستشفى)</h2>
+      <div class="sheet-body">
+        <div class="block-card">
+          <div class="block-title">السؤال الثالث: أسئلة مقالية</div>
+          <ul class="clean-ul">
+            <li><strong>عرّف الإدارة مع ذكر خصائصها:</strong> راجع صفحة 2 للتعريف الشامل وصفحة 4 للخصائص الثمانية.</li>
+            <li><strong>وضح أهمية الإدارة بالنسبة للمنظمات:</strong> راجع صفحة 5 (تسيير الأعمال، تحقيق الأهداف، البقاء والاستمرارية).</li>
+          </ul>
+        </div>
+
+        <div class="case-card">
+          <div class="case-badge">السؤال الرابع • حالة عملية</div>
+          <h4>اختيار مدير لمستشفى</h4>
+          <p>أمامك ثلاثة متقدمين لوظيفة <strong>مدير المستشفى</strong>:</p>
+          <ul class="clean-ul">
+            <li><strong>المتقدم الأول:</strong> ليس طبيباً، لكنه يمتلك مؤهلات وخبرة إدارية.</li>
+            <li><strong>المتقدم الثاني:</strong> طبيب متميز في مجاله، لكن قدراته ومهاراته الإدارية متوسطة.</li>
+            <li><strong>المتقدم الثالث:</strong> طبيب ولديه مؤهلات وخبرة في مجال الإدارة وفقاً للمستندات والمقابلة.</li>
+          </ul>
+          <div class="solution-box">
+            <strong>الاختيار الأمثل والمبررات:</strong>
+            <p>نختار <strong>المتقدم الثالث</strong> لأنه يجمع بين <strong>المعرفة الفنية التخصصية</strong> في مجال العمل الطبي و<strong>الخبرة والمهارات الإدارية</strong> اللازمة للتخطيط والتنظيم والقيادة والتنسيق وتحقيق الفعالية والكفاءة للمستشفى.</p>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 9 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-10" data-page="10" data-part="part2">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part2">الفصل الأول — Part 2</span>
+          <span class="chip chip-muted">مدخل الفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>10</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">المدير: تصنيفاته، وظائفه، أدواره، ومهاراته</h2>
+      <div class="sheet-body">
+        <div class="hero-card p2-accent">
+          <span class="tag-pill">مبادئ الإدارة • الفصل الأول (الجزء الثاني)</span>
+          <h3>المدير ومهامه في المنظمة</h3>
+          <p class="hero-desc">نستعرض في هذا الجزء تعريف المدير ومعايير تصنيفه، والوظائف الإدارية الأربع، وأدوار المدير العشرة، والمهارات الإدارية الثلاث، مع تدريبات محلولة.</p>
+          <div class="index-grid-4">
+            <div class="idx-box"><span>01</span><strong>تعريف وتصنيف المديرين</strong></div>
+            <div class="idx-box"><span>02</span><strong>وظائف المدير الأربع</strong></div>
+            <div class="idx-box"><span>03</span><strong>أدوار المدير العشرة</strong></div>
+            <div class="idx-box"><span>04</span><strong>المهارات الإدارية الثلاث</strong></div>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 10 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-11" data-page="11" data-part="part2">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part2">الفصل الأول — Part 2</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>11</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">من هو المدير؟ وتصنيفاته الثلاثة</h2>
+      <div class="sheet-body">
+        <div class="block-card">
+          <div class="block-title">تعريف المدير (Stoner)</div>
+          <blockquote class="quote-box">«المدير هو أي فرد مسؤول عن المرؤوسين والموارد الأخرى في المنظمة.»</blockquote>
+        </div>
+
+        <div class="cards-3">
+          <div class="info-card">
+            <div class="badge-soft">1. حسب المستوى الإداري</div>
+            <ul class="clean-ul">
+              <li><strong>الإدارة العليا:</strong> قمة الهرم، تستأثر بالسلطة وترسم السياسات.</li>
+              <li><strong>الإدارة الوسطى:</strong> مديرو الأنشطة الرئيسية (الإنتاج، التسويق، الموارد البشرية).</li>
+              <li><strong>الإدارة المباشرة (الدنيا):</strong> أدنى مستوى والأقرب لمشاكل العمل التنفيذي.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <div class="badge-soft">2. حسب نوع الوظيفة</div>
+            <ul class="clean-ul">
+              <li>مدير التسويق</li>
+              <li>مدير الموارد البشرية</li>
+              <li>مدير المخازن</li>
+              <li>مدير المشتريات</li>
+              <li>المدير المالي</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <div class="badge-soft">3. حسب طبيعة السلطة</div>
+            <ul class="clean-ul">
+              <li><strong>المدير التشغيلي:</strong> يعتمد على سلطة إصدار الأوامر والتعليمات.</li>
+              <li><strong>المدير الاستشاري:</strong> لا يملك سلطة أوامر، بل يقدم النصح والخبرة والتوصيات.</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 11 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-12" data-page="12" data-part="part2">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part2">الفصل الأول — Part 2</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>12</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">الوظائف الأساسية للمدير</h2>
+      <div class="sheet-body">
+        <p class="intro-p">يقوم المدير بأربع وظائف إدارية مترابطة:</p>
+        <div class="steps-list">
+          <div class="step-row"><span class="step-num">1</span><div><strong>التخطيط (Planning):</strong> الوظيفة الأولى؛ تمثل مرحلة التفكير وتحديد الأهداف والبدائل قبل التنفيذ.</div></div>
+          <div class="step-row"><span class="step-num">2</span><div><strong>التنظيم (Organizing):</strong> تنظيم كافة الموارد وتوزيع المهام وتحديد المسؤوليات لتطبيق الخطط.</div></div>
+          <div class="step-row"><span class="step-num">3</span><div><strong>التوجيه (Directing):</strong> التأثير في الآخرين وتحفيزهم وقيادتهم لتوجيه أنشطتهم نحو الهدف.</div></div>
+          <div class="step-row"><span class="step-num">4</span><div><strong>الرقابة (Controlling):</strong> قياس وتقييم الأداء ومقارنة ما تم تنفيذه فعلياً بما يجب أن يتم لتصحيح الانحرافات.</div></div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 12 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-13" data-page="13" data-part="part2">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part2">الفصل الأول — Part 2</span>
+          <span class="chip chip-muted">جدول شرح</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>13</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">أدوار المديرين العشرة</h2>
+      <div class="sheet-body">
+        <table class="data-table">
+          <thead><tr><th style="width:190px">المجموعة الرئيسية</th><th style="width:205px">الدور</th><th>الوظيفة / المضمون</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3"><strong>1. العلاقات بين الأشخاص</strong></td><td><strong>الدور الرمزي</strong></td><td>واجهة المنظمة (استقبال الزوار، حضور المناسبات).</td></tr>
+            <tr><td><strong>دور القائد</strong></td><td>توجيه المرؤوسين وتحفيزهم وتنمية قدراتهم.</td></tr>
+            <tr><td><strong>ضابط الاتصال (حلقة الوصل)</strong></td><td>إدارة الاتصالات الخارجية مع الجهات المرتبطة بالمنظمة.</td></tr>
+            <tr><td rowspan="3"><strong>2. الأدوار المعلوماتية</strong></td><td><strong>المراقب والمتحكم في المعلومات</strong></td><td>جمع وتلقي المعلومات الداخلية والخارجية.</td></tr>
+            <tr><td><strong>ناشر المعلومة</strong></td><td>نقل المعلومات الواردة للعاملين داخل المنظمة.</td></tr>
+            <tr><td><strong>المتحدث باسم المنظمة</strong></td><td>نقل معلومات السياسات والخطط والنتائج للخارج (مؤتمرات وندوات).</td></tr>
+            <tr><td rowspan="4"><strong>3. اتخاذ القرار</strong></td><td><strong>المبادر أو المنظم</strong></td><td>البحث عن فرص ومبادرات لتطوير المنظمة وتحسينها.</td></tr>
+            <tr><td><strong>معالج الاضطرابات</strong></td><td>اتخاذ إجراء تصحيحي لمعالجة مشكلة أو أزمة أو تهديد.</td></tr>
+            <tr><td><strong>مخصص أو موزع الموارد</strong></td><td>تحديد كيفية توزيع الموارد بين الإدارات والأنشطة.</td></tr>
+            <tr><td><strong>المفاوض</strong></td><td>تمثيل المنظمة في التفاوض مع العملاء والموردين وعقد الصفقات.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 13 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-14" data-page="14" data-part="part2">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part2">الفصل الأول — Part 2</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>14</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">المهارات الإدارية الأساسية الثلاث</h2>
+      <div class="sheet-body">
+        <div class="cards-3">
+          <div class="info-card">
+            <div class="badge-soft">أ- المهارات الفنية</div>
+            <h4>Technical Skills</h4>
+            <p>القدرة على استخدام أدوات ومعلومات وإجراءات مجال فني متخصص، وتبرز أكثر في الإدارة المباشرة (الدنيا).</p>
+          </div>
+          <div class="info-card">
+            <div class="badge-soft">ب- المهارات الإنسانية</div>
+            <h4>Human Skills</h4>
+            <p>القدرة على العمل مع الآخرين وفهم سلوكهم وتحفيزهم والتعاون معهم، وهي مطلوبة في كل المستويات.</p>
+          </div>
+          <div class="info-card">
+            <div class="badge-soft">ج- المهارات الفكرية</div>
+            <h4>Conceptual Skills</h4>
+            <p>القدرة على الرؤية الشاملة والتنسيق وتحقيق التكامل بين أنشطة المنظمة، وتزداد أهميتها في الإدارة العليا.</p>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 14 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-15" data-page="15" data-part="part2">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part2">الفصل الأول — Part 2</span>
+          <span class="chip chip-muted">أسئلة محلولة</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>15</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">تدريبات Part 2 — صح أم خطأ مع التصويب (1 - 13)</h2>
+      <div class="sheet-body">
+        <div class="q-stack">
+          <div class="q-box"><div class="q-head">1. يعتبر مديرو الإدارة العليا هم أقرب المستويات الإدارية لمشاكل العمل التنفيذي.</div><div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> مديرو <em>الإدارة المباشرة (الدنيا)</em>.</div></div>
+          <div class="q-box"><div class="q-head">2. يضم مديرو الإدارة الوسطى مديري الأنشطة الرئيسية كالإنتاج والتسويق.</div><div class="q-ans"><span class="badge-ok">✓ صح</span></div></div>
+          <div class="q-box"><div class="q-head">3. يمثل مديرو الإدارة المباشرة أدنى المستويات الإدارية.</div><div class="q-ans"><span class="badge-ok">✓ صح</span></div></div>
+          <div class="q-box"><div class="q-head">4. مدير المخازن ومدير المشتريات مثالان على التصنيف حسب المستوى الإداري.</div><div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> تصنيف <em>حسب نوع الوظيفة</em>.</div></div>
+          <div class="q-box"><div class="q-head">5. يعتمد المدير التشغيلي على سلطة تأخذ شكل أوامر وتعليمات.</div><div class="q-ans"><span class="badge-ok">✓ صح</span></div></div>
+          <div class="q-box"><div class="q-head">6. يتحدد نوع المدير وفقاً للتصنيف الوظيفي بحسب مستوى سلطته وليس النشاط الذي يقوم به.</div><div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> يتحدد بحسب <em>نوع النشاط أو الوظيفة</em>.</div></div>
+          <div class="q-box"><div class="q-head">7. قد يكون المدير التشغيلي مسؤولاً عن إصدار التعليمات والأوامر بحكم السلطة.</div><div class="q-ans"><span class="badge-ok">✓ صح</span></div></div>
+          <div class="q-box"><div class="q-head">8. إذا كان دور المدير يقتصر على تقديم التوصيات والخبرات دون امتلاك سلطة إصدار الأوامر التنفيذية، فهو مدير تشغيلي.</div><div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> فهو <em>مدير استشاري</em>.</div></div>
+          <div class="q-box"><div class="q-head">9. يبدأ المدير بتنفيذ الخطة، ثم يفكر في الأهداف والبدائل بعد ظهور النتائج.</div><div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> يبدأ بـ <em>التخطيط</em> (تحديد الأهداف والبدائل) قبل التنفيذ.</div></div>
+          <div class="q-box"><div class="q-head">10. عندما يحاول المدير التأثير في العاملين وتوجيه أنشطتهم نحو تحقيق أهداف المنظمة، فإنه يمارس وظيفة التوجيه.</div><div class="q-ans"><span class="badge-ok">✓ صح</span></div></div>
+          <div class="q-box"><div class="q-head">11. تهدف الرقابة إلى مقارنة الأداء الفعلي بما كان ينبغي تحقيقه، دون الاكتفاء بمجرد تسجيل النتائج.</div><div class="q-ans"><span class="badge-ok">✓ صح</span></div></div>
+          <div class="q-box"><div class="q-head">12. عندما يتواصل المدير مع جهات خارجية تربطها بالمنظمة علاقات عمل، فإنه يؤدي دور ضابط الاتصال أو حلقة الوصل.</div><div class="q-ans"><span class="badge-ok">✓ صح</span></div></div>
+          <div class="q-box"><div class="q-head">13. اكتشف المدير فرصة لتطوير المنظمة وبدأ في دراسة كيفية استغلالها، فإنه بذلك يؤدي دور معالج الاضطرابات.</div><div class="q-ans"><span class="badge-bad">✗ خطأ</span> <strong>التصويب:</strong> يؤدي <em>دور المبادر أو المنظم</em>.</div></div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 15 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-16" data-page="16" data-part="part3">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part3">الفصل الثالث — Part 3</span>
+          <span class="chip chip-muted">مدخل الفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>16</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">منظمات الأعمال: مفهومها، نظمها، وأبعادها</h2>
+      <div class="sheet-body">
+        <div class="hero-card p3-accent">
+          <span class="tag-pill">مبادئ الإدارة • الفصل الثالث (الجزء الثالث)</span>
+          <h3>منظمات الأعمال ونُظُمها</h3>
+          <p class="hero-desc">يتناول هذا الجزء تعريف المنظمة وأبعادها الأربعة، ونظرية النظم (المغلقة والمفتوحة)، والنظم الفرعية الخمسة، والأبعاد الهيكلية والموقفية لتصميم المنظمة.</p>
+          <div class="index-grid-4">
+            <div class="idx-box"><span>01</span><strong>مفهوم المنظمة وأبعادها</strong></div>
+            <div class="idx-box"><span>02</span><strong>النظام المغلق والمفتوح</strong></div>
+            <div class="idx-box"><span>03</span><strong>النظم الفرعية الخمسة</strong></div>
+            <div class="idx-box"><span>04</span><strong>الأبعاد الهيكلية والموقفية</strong></div>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 16 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-17" data-page="17" data-part="part3">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part3">الفصل الثالث — Part 3</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>17</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">مفهوم المنظمة وأبعادها الأربعة</h2>
+      <div class="sheet-body">
+        <div class="block-card">
+          <div class="block-title">تعريف المنظمة</div>
+          <p>هي <strong>المحصلة النهائية للعلاقات البشرية في أي نشاط اجتماعي</strong> وتُعامل كبناء اجتماعي منظم؛ وهي <strong>«أداة»</strong> يستخدمها الأفراد لتنسيق أفعالهم لتحقيق هدف أو الحصول على شيء يرغبون فيه.</p>
+        </div>
+        <div class="steps-list">
+          <div class="step-row"><span class="step-num">1</span><div><strong>البعد الاجتماعي:</strong> تفاعل الأفراد أو المجموعات داخل المنظمة لإنجاز وظائف أساسية.</div></div>
+          <div class="step-row"><span class="step-num">2</span><div><strong>البعد الغرضي:</strong> وجود غرض أو هدف تسعى المنظمة لتحقيقه، وسعي الأفراد لتحقيق أهدافهم الشخصية عبر المساهمة في أهداف المنظمة.</div></div>
+          <div class="step-row"><span class="step-num">3</span><div><strong>البعد التنظيمي:</strong> تنظيم المهام والوظائف والأنشطة بما يتلاءم مع العاملين ويقلل التفاعلات غير المنتجة.</div></div>
+          <div class="step-row"><span class="step-num">4</span><div><strong>البعد البيئي – الحدودي:</strong> وجود حدود واضحة نسبياً تفصل المنظمة عن بيئتها الخارجية، وعضوية واضحة والتزام تعاقدي.</div></div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 17 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-18" data-page="18" data-part="part3">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part3">الفصل الثالث — Part 3</span>
+          <span class="chip chip-muted">جدول مقارنة</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>18</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">المنظمات كأنظمة: النظام المغلق والمفتوح</h2>
+      <div class="sheet-body">
+        <table class="data-table">
+          <thead><tr><th style="width:165px">المحور</th><th>النظام المغلق</th><th>النظام المفتوح</th></tr></thead>
+          <tbody>
+            <tr><td><strong>البيئة</strong></td><td>مستقل تماماً عن البيئة ولا يعتمد عليها؛ يمتلك طاقاته ذاتياً.</td><td>يتفاعل باستمرار مع البيئة الخارجية لضمان البقاء.</td></tr>
+            <tr><td><strong>المدخلات والمخرجات</strong></td><td>لا يستورد موارد من الخارج ولا يصدر مخرجات للبيئة.</td><td>يستمد مدخلات (أفراد، مواد أولية، معلومات، أموال) ويحولها إلى مخرجات (سلع وخدمات، رضا عاملين، أو آثار عرضية كالتلوث).</td></tr>
+            <tr><td><strong>الإدارة</strong></td><td>يسهل التنبؤ به ويركز على الكفاءة الداخلية فقط (مدخل غير متكامل).</td><td>أكثر تعقيداً ويتطلب تكيفاً مستمراً مع تغيرات البيئة.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 18 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-19" data-page="19" data-part="part3">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part3">الفصل الثالث — Part 3</span>
+          <span class="chip chip-muted">شرح مفصل</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>19</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">النظم الفرعية الخمسة في المنظمة</h2>
+      <div class="sheet-body">
+        <div class="steps-list">
+          <div class="step-row"><span class="step-num">1</span><div><strong>نظام الإنتاج:</strong> ينتج السلع والخدمات كمخرجات وتتم فيه عمليات التحويل الأساسية.</div></div>
+          <div class="step-row"><span class="step-num">2</span><div><strong>نظام الرصد الحدودي:</strong> يتعامل عند الحدود التنظيمية ويسيطر على التبادل مع البيئة (توفير الموارد وخلق الطلب وتسليم المنتجات).</div></div>
+          <div class="step-row"><span class="step-num">3</span><div><strong>نظام الصيانة:</strong> مسؤول عن انسياب العمليات كالتنظيف وطلاء المباني وصيانة الآلات واكتشاف أعطالها.</div></div>
+          <div class="step-row"><span class="step-num">4</span><div><strong>نظام التكيف:</strong> مسؤول عن التغير التنظيمي؛ يرصد البيئة لاكتشاف الفرص والمشكلات والتقدم التكنولوجي ويقود الإبداع.</div></div>
+          <div class="step-row"><span class="step-num">5</span><div><strong>نظام الإدارة:</strong> النظام المميز المسؤول عن توجيه وتنسيق جميع الأقسام والنظم الفرعية الأخرى.</div></div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 19 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-20" data-page="20" data-part="part3">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part3">الفصل الثالث — Part 3</span>
+          <span class="chip chip-muted">مقارنة شاملة</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>20</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">الأبعاد الهيكلية والموقفية لتصميم المنظمة</h2>
+      <div class="sheet-body">
+        <div class="compare-2">
+          <div class="block-card">
+            <div class="block-title">الأبعاد الهيكلية (8 أبعاد)</div>
+            <p class="note-line">تصف الخصائص الداخلية للمنظمة وتتيح قياسها ومقارنتها:</p>
+            <ol class="clean-ol">
+              <li><strong>الرسمية:</strong> الاعتماد على القواعد واللوائح المكتوبة.</li>
+              <li><strong>التخصص:</strong> تقسيم المهام إلى وظائف مستقلة.</li>
+              <li><strong>المعيارية:</strong> أداء الأنشطة المتشابهة بطريقة موحدة.</li>
+              <li><strong>تدرج السلطة:</strong> التسلسل الهرمي ونطاق الإشراف.</li>
+              <li><strong>التعقيد:</strong> تعدد الأنشطة والوحدات (أفقي، عمودي، جغرافي).</li>
+              <li><strong>المركزية:</strong> تركّز سلطة اتخاذ القرار.</li>
+              <li><strong>الاحترافية:</strong> مستوى التعليم والتدريب الرسمي للعاملين.</li>
+              <li><strong>توزيع الأفراد:</strong> نسب توزيع العاملين على الوظائف والأقسام.</li>
+            </ol>
+          </div>
+          <div class="block-card">
+            <div class="block-title">الأبعاد الموقفية (5 أبعاد)</div>
+            <p class="note-line">تصف الإطار المحيط بالمنظمة وتؤثر في أبعادها الهيكلية:</p>
+            <ol class="clean-ol">
+              <li><strong>الحجم:</strong> ضخامة المنظمة (عدد العاملين، الإنتاج، رأس المال، المبيعات).</li>
+              <li><strong>تكنولوجيا التنظيم:</strong> طبيعة مهام الإنتاج والوسائل والمعرفة المستخدمة للتحويل.</li>
+              <li><strong>البيئة:</strong> العناصر خارج حدود المنظمة (عملاء، موردون، منافسون، حكومة).</li>
+              <li><strong>الأهداف والاستراتيجية:</strong> الغرض وأساليب التنافس وخطة توزيع الموارد.</li>
+              <li><strong>ثقافة المنظمة:</strong> القيم والمعتقدات والأعراف المشتركة غير المكتوبة التي تظهر في القصص والشعارات وتمثل المادة اللاصقة لأعضاء المنظمة.</li>
+            </ol>
+          </div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 20 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-21" data-page="21" data-part="part3">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part3">الفصل الثالث — Part 3</span>
+          <span class="chip chip-muted">أسئلة محلولة</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>21</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">تدريبات Part 3 — اختر الإجابة الصحيحة (1 - 9)</h2>
+      <div class="sheet-body">
+        <div class="q-stack">
+          <div class="q-box"><div class="q-head">1. تُعرف المنظمة بأنها:</div><div class="q-opts">أ) مجموعة أفراد يعملون بصورة عشوائية &nbsp;|&nbsp; <span class="opt-ok">ب) المحصلة النهائية للعلاقات البشرية في أي نشاط اجتماعي</span> &nbsp;|&nbsp; ج) مجموعة موارد مادية فقط &nbsp;|&nbsp; د) وسيلة لتحقيق الأهداف الشخصية فقط</div></div>
+          <div class="q-box"><div class="q-head">2. عندما يتفاعل الأفراد داخل المنظمة لإنجاز الوظائف الأساسية، فإن ذلك يعبر عن:</div><div class="q-opts">أ) البعد البيئي &nbsp;|&nbsp; ب) البعد التنظيمي &nbsp;|&nbsp; <span class="opt-ok">ج) البعد الاجتماعي</span> &nbsp;|&nbsp; د) البعد الحدودي</div></div>
+          <div class="q-box"><div class="q-head">3. وجود هدف تسعى المنظمة إلى تحقيقه يعبر عن:</div><div class="q-opts"><span class="opt-ok">أ) البعد الغرضي</span> &nbsp;|&nbsp; ب) البعد الاجتماعي &nbsp;|&nbsp; ج) البعد البيئي &nbsp;|&nbsp; د) البعد التنظيمي</div></div>
+          <div class="q-box"><div class="q-head">4. يتطلب البعد التنظيمي للمنظمة:</div><div class="q-opts">أ) إلغاء التخصص بين العاملين &nbsp;|&nbsp; ب) الاعتماد على البيئة فقط &nbsp;|&nbsp; <span class="opt-ok">ج) تنظيم المهام والوظائف والأنشطة بما يتلاءم مع العاملين</span> &nbsp;|&nbsp; د) زيادة التفاعلات غير المنتجة</div></div>
+          <div class="q-box"><div class="q-head">5. وجود حدود واضحة نسبياً تفصل المنظمة عن البيئة الخارجية يعبر عن:</div><div class="q-opts">أ) البعد الاجتماعي &nbsp;|&nbsp; <span class="opt-ok">ب) البعد البيئي – الحدودي</span> &nbsp;|&nbsp; ج) البعد الغرضي &nbsp;|&nbsp; د) البعد التنظيمي</div></div>
+          <div class="q-box"><div class="q-head">6. وفقاً للنظرية الحديثة في التنظيم، يتكون النظام من:</div><div class="q-opts">أ) مجموعة أجزاء مستقلة تماماً &nbsp;|&nbsp; <span class="opt-ok">ب) مجموعة عناصر مترابطة مع بعضها</span> &nbsp;|&nbsp; ج) مجموعة أفراد دون أهداف &nbsp;|&nbsp; د) مجموعة موارد مادية</div></div>
+          <div class="q-box"><div class="q-head">7. أي مما يلي يُعد من خصائص النظام المغلق؟</div><div class="q-opts">أ) الاعتماد المستمر على البيئة &nbsp;|&nbsp; ب) تصدير السلع للبيئة &nbsp;|&nbsp; <span class="opt-ok">ج) امتلاك الطاقات اللازمة للعمل دون الحاجة إلى موارد خارجية</span> &nbsp;|&nbsp; د) التفاعل المستمر مع العملاء</div></div>
+          <div class="q-box"><div class="q-head">8. يركز النظام المغلق بصورة أساسية على:</div><div class="q-opts"><span class="opt-ok">أ) إدارة الأمور الداخلية بكفاءة</span> &nbsp;|&nbsp; ب) دراسة المنافسين &nbsp;|&nbsp; ج) زيادة التفاعل مع البيئة &nbsp;|&nbsp; د) التوسع في الأسواق الخارجية</div></div>
+          <div class="q-box"><div class="q-head">9. المنظمة التي تتفاعل مع البيئة للحصول على الموارد اللازمة لبقائها تُعتبر:</div><div class="q-opts">أ) نظاماً مغلقاً &nbsp;|&nbsp; <span class="opt-ok">ب) نظاماً مفتوحاً</span> &nbsp;|&nbsp; ج) نظاماً مستقلاً &nbsp;|&nbsp; د) نظاماً غير متكامل</div></div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 21 من 22</span>
+      </div>
+    </article>
+    
+    <article class="sheet" id="page-22" data-page="22" data-part="part3">
+      <div class="sheet-top">
+        <div class="sheet-meta">
+          <span class="chip chip-part3">الفصل الثالث — Part 3</span>
+          <span class="chip chip-muted">أسئلة محلولة</span>
+        </div>
+        <span class="sheet-pg">صفحة <strong>22</strong> / 22</span>
+      </div>
+      <h2 class="sheet-title">تدريبات Part 3 — اختر الإجابة الصحيحة (10 - 17)</h2>
+      <div class="sheet-body">
+        <div class="q-stack">
+          <div class="q-box"><div class="q-head">10. أي مما يلي يُعد من مدخلات النظام المفتوح؟</div><div class="q-opts">أ) السلع النهائية &nbsp;|&nbsp; ب) الأرباح &nbsp;|&nbsp; <span class="opt-ok">ج) الأفراد والمواد الأولية والمعلومات</span> &nbsp;|&nbsp; د) رضا العملاء</div></div>
+          <div class="q-box"><div class="q-head">11. أي من التالي يُعد من مخرجات النظام المفتوح؟</div><div class="q-opts">أ) المواد الأولية &nbsp;|&nbsp; ب) المعلومات المستخدمة في الإنتاج &nbsp;|&nbsp; <span class="opt-ok">ج) السلع والخدمات المقدمة للعملاء</span> &nbsp;|&nbsp; د) الموارد المالية الداخلة للمنظمة</div></div>
+          <div class="q-box"><div class="q-head">12. أي من الأنظمة الفرعية التالية يتعامل مع الحدود التنظيمية وعمليات التبادل مع البيئة؟</div><div class="q-opts">أ) الإنتاج &nbsp;|&nbsp; <span class="opt-ok">ب) الرصد الحدودي</span> &nbsp;|&nbsp; ج) الصيانة &nbsp;|&nbsp; د) الإدارة</div></div>
+          <div class="q-box"><div class="q-head">13. القسم المسؤول عن تنظيف المباني واكتشاف الأعطال في الآلات والمحافظة عليها يمثل:</div><div class="q-opts">أ) نظام الإنتاج &nbsp;|&nbsp; ب) نظام التكيف &nbsp;|&nbsp; <span class="opt-ok">ج) نظام الصيانة</span> &nbsp;|&nbsp; د) نظام الرصد الحدودي</div></div>
+          <div class="q-box"><div class="q-head">14. اكتشاف الفرص والمشكلات والتطورات التكنولوجية يُعد من مسؤوليات:</div><div class="q-opts"><span class="opt-ok">أ) نظام التكيف</span> &nbsp;|&nbsp; ب) نظام الصيانة &nbsp;|&nbsp; ج) نظام الإنتاج &nbsp;|&nbsp; د) نظام الرصد الحدودي</div></div>
+          <div class="q-box"><div class="q-head">15. النظام الفرعي المسؤول عن توجيه الأقسام الفرعية الأخرى في المنظمة هو:</div><div class="q-opts">أ) الإنتاج &nbsp;|&nbsp; <span class="opt-ok">ب) الإدارة</span> &nbsp;|&nbsp; ج) الصيانة &nbsp;|&nbsp; د) التكيف</div></div>
+          <div class="q-box"><div class="q-head">16. يتم قياس حجم المنظمة باستخدام:</div><div class="q-opts">أ) عدد العاملين فقط &nbsp;|&nbsp; ب) كمية الإنتاج فقط &nbsp;|&nbsp; ج) مجموع رؤوس الأموال فقط &nbsp;|&nbsp; <span class="opt-ok">د) عدد العاملين أو الإنتاج أو رأس المال أو المبيعات</span></div></div>
+          <div class="q-box"><div class="q-head">17. تمثل القيم والمعتقدات والأعراف المشتركة بين العاملين:</div><div class="q-opts">أ) تكنولوجيا التنظيم &nbsp;|&nbsp; <span class="opt-ok">ب) ثقافة المنظمة</span> &nbsp;|&nbsp; ج) البيئة الخارجية &nbsp;|&nbsp; د) الأهداف والاستراتيجية</div></div>
+        </div>
+        </div>
+      <div class="sheet-foot">
+        <button type="button" class="link-btn" onclick="setToc(true)">📑 الفهرس</button>
+        <span>صفحة 22 من 22</span>
+      </div>
+    </article>
+    
+</main>
+
+<script>
+  const totalPages = 22;
+  const tocWrap = document.getElementById('tocWrap');
+  const tocBtnText = document.getElementById('tocBtnText');
+
+  function setToc(open) {
+    const next = typeof open === 'boolean' ? open : !tocWrap.classList.contains('show');
+    tocWrap.classList.toggle('show', next);
+    tocBtnText.textContent = next ? 'إخفاء الفهرس' : 'إظهار الفهرس';
+    if (next) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function jumpToPage(e) {
+    e.preventDefault();
+    const p = parseInt(document.getElementById('jumpInput').value, 10);
+    if (p >= 1 && p <= totalPages) {
+      const el = document.getElementById('page-' + p);
+      if (el) {
+        el.style.display = '';
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }
+
+  function flipTheme() {
+    const htmlEl = document.documentElement;
+    htmlEl.setAttribute('data-theme', htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+
+  const sheets = document.querySelectorAll('.sheet');
+  const pgCounter = document.getElementById('pgCounter');
+  const navPills = document.querySelectorAll('.pill-nav');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const p = entry.target.getAttribute('data-page');
+        const part = entry.target.getAttribute('data-part');
+        pgCounter.textContent = `صفحة ${p} / ${totalPages}`;
+        navPills.forEach(n => n.classList.toggle('active', n.getAttribute('data-p') === part));
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+  sheets.forEach(s => io.observe(s));
+
+  function filterToc() {
+    const q = document.getElementById('tocSearch').value.trim().toLowerCase();
+    const links = document.querySelectorAll('.toc-link');
+    const status = document.getElementById('tocStatus');
+
+    if (!q) {
+      links.forEach(l => l.style.display = 'flex');
+      sheets.forEach(s => s.style.display = '');
+      status.textContent = `اضغط على أي درس للانتقال المباشر (${totalPages} صفحة).`;
+      return;
+    }
+
+    const found = new Set();
+    sheets.forEach(s => {
+      const p = s.getAttribute('data-page');
+      const ok = s.innerText.toLowerCase().includes(q) || p === q || ('ص ' + p) === q;
+      s.style.display = ok ? '' : 'none';
+      if (ok) found.add(p);
+    });
+    links.forEach(l => {
+      l.style.display = found.has(l.getAttribute('data-page')) ? 'flex' : 'none';
+    });
+    status.textContent = `نتائج البحث عن "${q}": ${found.size} صفحة.`;
+  }
+</script>
+</body>
+</html>-title">غلاف: الفصل الثالث — منظمات الأعمال (Part 3)</span>
               <span class="toc-dots"></span>
               <span class="toc-pg">ص 30</span>
             </a>
